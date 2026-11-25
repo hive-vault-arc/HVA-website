@@ -50,3 +50,18 @@
  .hva-project-fallback { grid-template-columns:1fr; padding:22px; }
  .hva-project-fallback img:not(:first-child) { display:none; }
 }
+
+/* Keep the original scene; reserve separate rows for its caption and action. */
+@media(max-width:899px){
+ .hva-project-island .infinite-menu__canvas{top:94px;bottom:160px;height:calc(100% - 254px)}
+ .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__title{top:20px;font-size:clamp(21px,3.3vw,26px);max-width:calc(100% - 76px);line-height:1.2}
+ .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__description{bottom:96px;max-width:54ch;font-size:14px;line-height:1.55}
+ .hva-project-island .infinite-menu__action{bottom:32px;width:44px;height:44px}
+ .hva-project-controls{bottom:10px;right:12px;left:12px}
+ .hva-project-controls small{margin-right:auto;max-width:52%;font-size:10px}
+}
+@media(max-width:600px){
+ .hva-project-island .infinite-menu__canvas{top:90px;bottom:164px;height:calc(100% - 254px)}
+ .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__description{bottom:96px;font-size:13px}
+ .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__title{max-width:calc(100% - 42px);font-size:21px}
+}
