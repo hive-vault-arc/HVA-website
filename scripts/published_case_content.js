@@ -1,25 +1,30 @@
+// Open the exported case detail page from Framer's collection cards.
+document.addEventListener('click', event => {
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const card=event.target.closest?.('a.framer-jvQnz');
+ if(!card||card.origin!==location.origin||card.target||card.hasAttribute('download'))return;
+ const slug=/^\/(?:fr\/)?cases\/([^/]+?)(?:\.html)?\/?$/.exec(card.pathname)?.[1];
+ if(!PUBLISHED_CASES.some(project=>project.slug===slug))return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ location.assign('/cases/'+slug+'.html');
+},true);
+
 // Update the existing Framer cards and detail containers. No sections or cards are added.
 function applyPublishedCaseContent(r=document) {
  if((location.pathname==='/'||location.pathname==='/index.html')&&r!==document&&!r.closest?.('section.framer-oaxwmf')&&!r.querySelector?.('section.framer-oaxwmf'))return;
  const cases=PUBLISHED_CASES;
  const detailIndex=cases.findIndex(project=>location.pathname.includes('/cases/'+project.slug));
- const old=['orbitra-systems','cinderbay-retail-group','vectorlane-mobility-network','lumenarc-energy','heliodesk-platforms'];
- const names=['Orbitra Systems','CinderBay Retail Group','VectorLane Mobility Network','LumenArc Energy','HelioDesk Platforms'];
  const short=['Custom CRM software','Digital learning platform','Property and client platform','Administrative workflow demo','WhatsApp lead automation'];
  const set=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value;};
  const root=document.querySelector('main')||document;
  root.querySelectorAll('a[href]').forEach(a=>{
   if(detailIndex>=0&&a.closest('section.framer-1cqxolh'))return;
   const href=a.getAttribute('href')||'';
-  if(/cases\/(ironpeak-industrial-manufacturing|northbridge-education)/.test(href)) {
-   const parent=a.parentElement;const target=parent?.className?.includes('-container')&&parent.children.length===1?parent:a;
-   if(target.style.display!=='none')target.style.display='none';return;
-  }
-  let i=old.findIndex(slug=>href.includes('/cases/'+slug));
-  if(i<0)i=cases.findIndex(c=>href.includes('/cases/'+c.slug));
+  const i=cases.findIndex(c=>href.includes('/cases/'+c.slug));
   if(i<0)return;
   const c=cases[i];const url='/cases/'+c.slug+'.html';if(href!==url)a.setAttribute('href',url);
-  a.querySelectorAll('h1,h2,h3,h4,h5,h6,p').forEach(p=>{const text=p.textContent.trim();if(text===names[i]||text===c.title||text===c.client)set(p,c.client||c.title);});
+  a.querySelectorAll('h1,h2,h3,h4,h5,h6,p').forEach(p=>{const text=p.textContent.trim();if(text===c.title||text===c.client)set(p,c.client||c.title);});
   // Existing wide collection cards retain their layout, typography, animation and controls.
   if(a.classList.contains('framer-jvQnz')) {
    set(a.querySelector('h3'),c.client||c.title);
@@ -29,7 +34,7 @@ function applyPublishedCaseContent(r=document) {
    a.querySelectorAll('p').forEach(p=>{if(/^(Cogni|Logix|MindX|Pulse|Synth|NovaA)$/.test(p.textContent.trim())) {const n=['Cogni','Logix','MindX','Pulse','Synth','NovaA'].indexOf(p.textContent.trim());set(p,c.integrations[n]||'');}});
   }
  });
- if(location.pathname==='/cases'||location.pathname==='/cases.html') {
+ if(/^\/(?:fr\/)?cases(?:\.html)?\/?$/.test(location.pathname)) {
   document.querySelectorAll('.framer-11fiuoo .framer-uisoM').forEach((frame,n)=>{
    const layer=frame.querySelector('.framer-1ogzk7i'),item=cases[n];
    if(layer&&item&&!layer.hasAttribute('data-hva-case-visual')){layer.setAttribute('data-hva-case-visual','');layer.style.background='#091321 url("'+item.hero.path+'") center / contain no-repeat';}
@@ -69,7 +74,7 @@ function applyPublishedCaseContent(r=document) {
  updateCaseBooking(root);
  updateRelatedCases(root,cases.filter(project=>project.slug!==d.slug));
 
- root.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if(h.textContent.trim()===d.title||h.textContent.trim()==='Orbitra Systems')set(h,d.client||d.title);});
+ root.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if([d.title,'Case study'].includes(h.textContent.trim()))set(h,d.client||d.title);});
  document.querySelectorAll('a.framer-jRhiv').forEach(link=>{
   link.setAttribute('data-hva-support-brand','');
   link.querySelectorAll('img').forEach(img=>{img.alt='';});

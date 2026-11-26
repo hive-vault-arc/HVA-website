@@ -23,18 +23,6 @@ const nextConfig = {
       .map((name) => ({ source: `/assets/fonts/${name}`, headers: cache }));
     return [{ source: "/assets/optimized/:asset*", headers: cache }, { source: "/assets/styles/:asset*", headers: cache }, { source: "/assets/inline-svg/:asset*", headers: cache }, ...fonts];
   },
-  async redirects() {
-    const legacyCases = require("./scripts/legacy_case_routes.json");
-    return Object.entries(legacyCases).flatMap(([slug, destination]) =>
-      ["/cases", "/fr/cases"].flatMap((prefix) =>
-        ["", ".html"].map((extension) => ({
-          source: `${prefix}/${slug}${extension}`,
-          destination,
-          permanent: true,
-        }))
-      )
-    );
-  },
   async rewrites() {
     // Framer changes links to clean paths after hydration. Serve the matching
     // export on a direct visit or refresh while retaining existing .html URLs.
