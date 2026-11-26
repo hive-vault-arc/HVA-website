@@ -7,10 +7,14 @@
 }
 .hva-project-island { position:absolute; inset:0; z-index:1; }
 .hva-project-island .infinite-menu { height:100%; width:100%; background:transparent!important; }
-.hva-project-fallback { position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:center; padding:32px; }
+/* Keep the project images in the sphere's footprint while WebGL loads or is unavailable. */
+.hva-project-fallback { position:absolute; inset:50% auto auto 50%; width:min(84%,460px); aspect-ratio:1; transform:translate(-50%,-50%); }
+.hva-project-fallback a { position:absolute; left:var(--tile-x); top:var(--tile-y); width:32%; transform:translate(-50%,-50%) rotate(var(--tile-angle,0deg)); }
+.hva-project-fallback a:nth-child(1) { --tile-x:50%; --tile-y:50%; width:49%; z-index:1; }
+.hva-project-fallback a:focus-visible { z-index:2; outline:2px solid #f97316; outline-offset:4px; }
 .hva-project-fallback img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid #ffffff18; }
-.hva-project-island:not(:has([data-gallery-ready])) { visibility:hidden; pointer-events:none; }
-[data-hva-project-gallery]:has([data-gallery-ready]) .hva-project-fallback { visibility:hidden; }
+[data-hva-project-gallery]:not(.hva-project-sphere-ready) .hva-project-island { visibility:hidden; pointer-events:none; }
+.hva-project-sphere-ready .hva-project-fallback { visibility:hidden; }
 .hva-project-island .infinite-menu__title { font-family:Inter,Arial,sans-serif; font-size:clamp(22px,2.2vw,34px); text-align:left; line-height:1.12; color:#f1f4f7; }
 .hva-project-island .infinite-menu__description { font-family:Inter,Arial,sans-serif; font-size:clamp(13px,1.1vw,16px); line-height:1.6; color:#bec9d5; }
 .hva-project-controls { position:absolute; bottom:12px; right:12px; left:12px; display:flex; align-items:center; justify-content:flex-end; gap:16px; pointer-events:none; color:#9aaabd; font:11px/1.4 Inter,Arial,sans-serif; }
@@ -47,8 +51,6 @@
  .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__title { font-size:22px; }
  .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__description { bottom:78px; font-size:12px; }
  .hva-project-controls { right:8px; bottom:14px; left:8px; font-size:10px; gap:8px; }
- .hva-project-fallback { grid-template-columns:1fr; padding:22px; }
- .hva-project-fallback img:not(:first-child) { display:none; }
 }
 
 /* Keep the original scene; reserve separate rows for its caption and action. */

@@ -1,7 +1,7 @@
 import projects from "./hva-case-gallery-data.mjs";
 // Load the React/WebGL island only as the existing gallery approaches the viewport.
 const selector = '.framer-b0D5J > [data-hva-project-gallery]';
-for (const href of ['/assets/css/hva-project-gallery-layout.css', '/assets/js/hva-project-gallery.css']) {
+for (const href of ['/assets/css/hva-project-gallery-layout.css?v=5', '/assets/js/hva-project-gallery.css']) {
   const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.append(link);
 }
 const hosts = new Set();
@@ -11,9 +11,15 @@ function fallback(host) {
   const grid = document.createElement('div');
   grid.className = 'hva-project-fallback';
   grid.setAttribute('aria-label', 'Published project interfaces');
-  projects.forEach(project => {
+  projects.forEach((project, index) => {
     const link = document.createElement('a');
     link.href = project.link;
+    if (index) {
+      const angle = ((index - 1) / (projects.length - 1)) * 2 * Math.PI - Math.PI * 0.62;
+      link.style.setProperty('--tile-x', `${50 + 36 * Math.cos(angle)}%`);
+      link.style.setProperty('--tile-y', `${50 + 36 * Math.sin(angle)}%`);
+      link.style.setProperty('--tile-angle', `${14 * Math.cos(angle)}deg`);
+    }
     link.setAttribute('aria-label', project.title + ' — ' + project.status);
     const img = document.createElement('img');
     img.src = project.image;
@@ -25,31 +31,48 @@ function fallback(host) {
   });
   host.append(grid);
 }
-const visibility = new IntersectionObserver(entries => entries.forEach(async entry => {
-  const host = entry.target;
-  if (!entry.isIntersecting || !host.getBoundingClientRect().width || mounted.has(host)) return;
-  // Reduced motion and data-saving preferences use the static preview instead of a GPU scene.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+async function mountSphere(host) {
+  if (mounted.has(host) || !host.clientWidth ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+
   const pending = Symbol();
   mounted.set(host, pending);
   try {
     const module = await (modulePromise ||= import('./hva-project-gallery.js'));
     if (mounted.get(host) !== pending) return;
-    if (!host.isConnected || !host.getBoundingClientRect().width) { mounted.delete(host); return; }
+    if (!host.isConnected || !host.clientWidth) {
+      mounted.delete(host);
+      return;
+    }
     const island = document.createElement('div');
     island.className = 'hva-project-island';
     host.append(island);
     try {
-      mounted.set(host, module.mount(island));
+      const dispose = module.mount(island);
+      const ready = new MutationObserver(() => {
+        host.classList.toggle('hva-project-sphere-ready', !!island.querySelector('[data-gallery-ready]'));
+      });
+      ready.observe(island, {subtree:true, childList:true, attributes:true, attributeFilter:['data-gallery-ready']});
+      mounted.set(host, () => {
+        ready.disconnect();
+        dispose();
+      });
+      // A phone may reclaim the GPU while the page is open. Keep the projects visible.
+      island.addEventListener('webglcontextlost', () => unmount(host), {capture:true, once:true});
     } catch (error) {
       island.remove();
       throw error;
     }
   } catch {
     if (mounted.get(host) === pending) mounted.delete(host);
+    modulePromise = undefined;
     console.warn('Project gallery unavailable; showing interface previews.');
   }
-}), {rootMargin: '120px 0px', threshold: 0});
+}
+
+const visibility = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) mountSphere(entry.target);
+}, {rootMargin:'120px 0px'});
 function addClientLogos(host) {
   const target = host.parentElement.querySelector('.framer-1nzmsjc');
   if (!target || target.querySelector('.hva-case-logo-strip')) return;
@@ -76,11 +99,14 @@ function addClientLogos(host) {
   target.append(strip);
 }
 
+function observeAgain(host) {
+  visibility.unobserve(host);
+  visibility.observe(host);
+}
+
 function initialize(host) {
   if (hosts.has(host)) return;
   hosts.add(host);
-  host.dataset.hvaProjectGallery = 'true';
-  host.replaceChildren();
   fallback(host);
   addClientLogos(host);
   visibility.observe(host);
@@ -88,8 +114,9 @@ function initialize(host) {
 
 function unmount(host) {
   const dispose = mounted.get(host);
-  if (typeof dispose === 'function') dispose();
   mounted.delete(host);
+  if (typeof dispose === 'function') dispose();
+  host.classList.remove('hva-project-sphere-ready');
   host.querySelector('.hva-project-island')?.remove();
 }
 
@@ -106,10 +133,20 @@ new MutationObserver(records => {
   }
   if (!removedElements) return;
   for (const host of hosts) {
-    if (host.isConnected) continue;
-    visibility.unobserve(host);
-    hosts.delete(host);
-    unmount(host);
+    if (!host.isConnected) {
+      visibility.unobserve(host);
+      hosts.delete(host);
+      unmount(host);
+      continue;
+    }
+    // Framer can clear the slot during hydration while retaining its DOM element.
+    const previewMissing = !host.querySelector('.hva-project-fallback');
+    const islandRemoved = typeof mounted.get(host) === 'function' && !host.querySelector('.hva-project-island');
+    if (!previewMissing && !islandRemoved) continue;
+    if (islandRemoved) unmount(host);
+    if (previewMissing) fallback(host);
+    addClientLogos(host);
+    observeAgain(host);
   }
 }).observe(document.body, {childList:true, subtree:true});
 
@@ -120,8 +157,7 @@ window.addEventListener('resize', () => {
     for (const host of mounted.keys()) {
       if (host.getBoundingClientRect().width) continue;
       unmount(host);
-      visibility.unobserve(host);
-      visibility.observe(host);
+      observeAgain(host);
     }
   }, 200);
 }, {passive:true});
