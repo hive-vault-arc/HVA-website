@@ -19,6 +19,16 @@ for(const file of pages){
  if(label.startsWith("cases"+path.sep)){
   const study=studies.find(({slug})=>label==="cases"+path.sep+slug+".html");
   if(!study||!html.includes('--hva-case-image:url("'+study.hero.path+'")')||!html.includes('framer-bz1hm8'))errors.push(label+": case detail must use its published image in the original Framer layout");
+  if(study){
+   const index=studies.indexOf(study);
+   const slots=[...visible.matchAll(/<div class="framer-(1rwb3zg|1uuejab)-container"[^>]*><!--\$--><a\b[^>]*\bhref="([^"]+)"[^>]*aria-label="(Previous|Next) case:/g)];
+   const offsets={ '1rwb3zg':-1, '1uuejab':1 };
+   const directions={ '1rwb3zg':'Previous', '1uuejab':'Next' };
+   if(slots.length!==2||new Set(slots.map(match=>match[1])).size!==2||slots.some(([,slot,href,direction])=>
+    href!==`/cases/${studies[(index+studies.length+offsets[slot])%studies.length].slug}.html`||direction!==directions[slot]
+   ))errors.push(label+": previous/next links must follow the case collection order");
+   if(/>3\.2 x<|>70 %<|>45 m\.<|>Manual Tasks Removed</.test(visible))errors.push(label+": inherited case metrics");
+  }
  }
  const canonical=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
  if(canonical.length!==1||!canonical[0][1].startsWith(origin+"/"))errors.push(label+": canonical missing/invalid");

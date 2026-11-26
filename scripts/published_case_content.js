@@ -74,7 +74,7 @@ function applyPublishedCaseContent(r=document) {
  const i=detailIndex;
  if(i<0)return;
  const d=cases[i];
- updateNextCase(root,cases[(i+1)%cases.length]);
+ updateCaseNavigation(root,cases[(i+cases.length-1)%cases.length],cases[(i+1)%cases.length]);
  updateCaseBooking(root);
  updateRelatedCases(root,cases.filter(project=>project.slug!==d.slug));
 
@@ -164,8 +164,8 @@ function applyPublishedCaseContent(r=document) {
   img.style.objectFit='contain';
  });
  root.querySelectorAll('.framer-r5mkys').forEach(counters=>{
-  const metrics=d.metrics.filter(m=>m.label!=='Published benchmark').slice(0,3);
-  [...counters.children].forEach((card,index)=>{const m=metrics[index];if(!m){card.hidden=true;return;}const num=card.querySelector('span');set(num,m.value);const label=card.querySelector('p');set(label,m.title);if(label&&label.title!==m.label)label.title=m.label;});
+  const metrics=d.metrics;
+  [...counters.children].forEach((card,index)=>{const m=metrics[index];if(!m){card.hidden=true;return;}const num=card.querySelector('span');set(num,m.value);const label=card.querySelector('p');set(label,m.title);const context=m.label+': '+m.description;if(label&&label.title!==context)label.title=context;});
  });
  root.querySelectorAll('.framer-10vdzt9 .framer-1h9f8cm p').forEach(p=>{
   if(/QTF|WDX/i.test(p.textContent))set(p,p.textContent.replace(/QTF®?|WDX®?/gi,'HVA'));
@@ -231,37 +231,51 @@ function updateTarikTechnologyStack(root) {
  });
 }
 
-function updateNextCase(root, project) {
- const url='/cases/'+project.slug+'.html';
- const title=(project.client||project.title).replace(/&amp;/g,'&');
- root.querySelectorAll('.framer-1ja2m2o').forEach(section=>{
-  const refresh=()=>{
-   section.querySelectorAll('a.framer-1x173hh').forEach(card=>{
-    if(card.getAttribute('href')!==url)card.setAttribute('href',url);
-    const label=card.querySelector('p.framer-styles-preset-1j3i54');
-    if(label&&label.textContent!==title)label.textContent=title;
-    const image=card.querySelector('img');
+const caseNavigationObservers=new WeakMap();
+function updateCaseNavigation(root, previous, next) {
+ ['Previous','Next'].forEach((direction,index)=>{
+  const project=[previous,next][index];
+  const selector=index===0?'.framer-1rwb3zg-container':'.framer-1uuejab-container';
+  root.querySelectorAll('.framer-1ja2m2o '+selector).forEach(slot=>{
+   const section=slot.closest('.framer-1ja2m2o');
+   const card=slot.querySelector('a.framer-1x173hh');
+   if(!card)return;
+   const url='/cases/'+project.slug+'.html';
+   const title=project.client||project.title;
+   const directionLabel=direction+' case';
+   const refresh=()=>{
+    const current=slot.querySelector('a.framer-1x173hh');
+    if(!current)return;
+    if(!current.querySelector('.framer-q53743')){
+     // Some exported variants omit the inner previous card. Reuse the same Framer markup.
+     const template=section.querySelector('a.framer-1x173hh:has(.framer-q53743)');
+     if(template)current.replaceChildren(...[...template.children].map(node=>node.cloneNode(true)));
+    }
+    if(current.getAttribute('href')!==url)current.setAttribute('href',url);
+    const accessibleLabel=directionLabel+': '+title;
+    if(current.getAttribute('aria-label')!==accessibleLabel)current.setAttribute('aria-label',accessibleLabel);
+    const label=current.querySelector('.framer-1kh04rz p');
+    if(label&&label.textContent!==directionLabel)label.textContent=directionLabel;
+    const name=current.querySelector('.framer-18n9l68 p');
+    if(name&&name.textContent!==title)name.textContent=title;
+    const image=current.querySelector('img');
     if(!image)return;
     if(image.hasAttribute('srcset'))image.removeAttribute('srcset');
     if(image.hasAttribute('sizes'))image.removeAttribute('sizes');
     if(image.getAttribute('src')!==project.hero.path)image.setAttribute('src',project.hero.path);
     if(image.alt!==project.hero.alt)image.alt=project.hero.alt;
+   };
+   const existing=caseNavigationObservers.get(slot);
+   if(existing?.url===url){existing.refresh();return;}
+   existing?.observer.disconnect();
+   refresh();
+   const observer=new MutationObserver(refresh);
+   observer.observe(slot,{
+    subtree:true,childList:true,characterData:true,attributes:true,
+    attributeFilter:['href','src','srcset','sizes','alt','aria-label']
    });
-  };
-  refresh();
-  if(section.hasAttribute('data-hva-next-case'))return;
-  section.setAttribute('data-hva-next-case','');
-  new MutationObserver(refresh).observe(section,{
-   subtree:true,childList:true,characterData:true,attributes:true,
-   attributeFilter:['href','src','srcset','sizes','alt']
+   caseNavigationObservers.set(slot,{url,observer,refresh});
   });
-  section.addEventListener('click',event=>{
-   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-   if(!event.target.closest?.('a.framer-1x173hh'))return;
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   location.assign(url);
-  },true);
  });
 }
 

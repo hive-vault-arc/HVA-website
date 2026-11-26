@@ -121,7 +121,54 @@ const endIndex = brand.indexOf(end);
 assert(startIndex !== -1 && endIndex > startIndex, 'Published case content insertion point missing');
 write(brandFile, brand.slice(0, startIndex) + block + brand.slice(endIndex + end.length));
 
-for (const project of studies) {
+function renderDetailCopy(html, project) {
+  const replaceText = (source, container, tag, value, tooltip) => {
+    const pattern = new RegExp(`(<div class="${container}"[^>]*>(?:<!--\\$-->)?(?:<h5[^>]*>[^<]*</h5>)?)(<${tag}\\b[^>]*>)[^<]*(</${tag}>)`, 'g');
+    return source.replace(pattern, (_, wrapper, open, close) =>
+      wrapper + (tooltip ? open.replace(/\s+title="[^"]*"/, '').replace(/>$/, ` title="${escape(tooltip)}">`) : open) + escape(value) + close);
+  };
+  html = replaceText(html, 'framer-n6bf18', 'p', project.summary);
+  html = replaceText(html, 'framer-76q1s6', 'p', project.challenge);
+  html = replaceText(html, 'framer-2arhoz', 'p', project.solution);
+  const cards = [
+    ['framer-nux4u3-container', 'framer-1h6prw9'],
+    ['framer-uf9deo-container', 'framer-1ep5b2f'],
+    ['framer-1oq2i9-container', 'framer-9jhrcd'],
+  ];
+  for (const [index, [value, title]] of cards.entries()) {
+    const metric = project.metrics[index];
+    html = replaceText(html, value, 'span', metric?.value || '');
+    html = replaceText(html, title, 'p', metric?.title || '', metric && metric.label + ': ' + metric.description);
+  }
+  return html;
+}
+
+const navigationCard = /(<div class="framer-(1rwb3zg|1uuejab)-container"[^>]*><!--\$-->)(<a\b[^>]*>)([\s\S]*?)<\/a>/g;
+
+function renderNavigation(html, index) {
+  const template = [...html.matchAll(navigationCard)].find(([, , slot]) => slot === '1uuejab')?.[4];
+  assert(template?.includes('framer-q53743'), 'Missing case navigation template');
+  return html.replace(navigationCard, (_, wrapper, slot, anchor, content) => {
+    const previous = slot === '1rwb3zg';
+    const project = studies[(index + studies.length + (previous ? -1 : 1)) % studies.length];
+    const direction = previous ? 'Previous case' : 'Next case';
+    const name = escape(project.client || project.title);
+    const card = anchor.replace(/\s+(?:href|aria-label)="[^"]*"/g, '')
+      .replace(/>$/, ` href="${detailPath(project)}.html" aria-label="${direction}: ${name}">`);
+    const body = (content.includes('framer-q53743') ? content : template)
+      .replace(/(<div class="framer-1kh04rz"[^>]*><p[^>]*>)[^<]*(<\/p>)/g, (_, open, close) => open + direction + close)
+      .replace(/(<div class="framer-18n9l68"[^>]*><p[^>]*>)[^<]*(<\/p>)/g, (_, open, close) => open + name + close)
+      .replace(/<img\b[^>]*>/g, image => image
+        .replace(/\s+(?:srcset|sizes)="[^"]*"/g, '')
+        .replace(/\bsrc="[^"]*"/, `src="${project.hero.path}"`)
+        .replace(/\balt="[^"]*"/, `alt="${escape(project.hero.alt)}"`)
+        .replace(/\bwidth="[^"]*"/, `width="${project.hero.width}"`)
+        .replace(/\bheight="[^"]*"/, `height="${project.hero.height}"`));
+    return wrapper + card + body + '</a>';
+  });
+}
+
+for (const [index, project] of studies.entries()) {
   const file = detailPath(project).slice(1) + '.html';
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   const style = '<style data-hva-case-initial data-case-source="' + escape(project.source) + '">body{--hva-case-image:url("' + project.hero.path + '")}</style>';
@@ -134,7 +181,7 @@ for (const project of studies) {
       const value = field.endsWith('title') ? title : field.endsWith('image') ? origin + project.hero.path : escape(project.summary);
       return tag.replace(/content="[^"]*"/i, () => 'content="' + value + '"');
     });
-  write(file, rendered);
+  write(file, renderDetailCopy(renderNavigation(rendered, index), project).replace(/brand-theme\.js\?v=\d+/g, "brand-theme.js?v=21"));
 }
 
 module.exports = { shell, en, fr };
