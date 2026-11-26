@@ -874,3 +874,22 @@ section.framer-1vbaxy8 .framer-ngodqz { display:none!important; }
 .framer-1wdduda-container,
 body[data-hva-dark-header] .framer-w0jz0q-container,
 body[data-hva-dark-header] .framer-yxtven > img.framer-19274t9 { display:none !important; }
+
+/* Keep the existing image frame and use the published project on every variant. */
+html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-174vset { background:#091321 var(--hva-case-image) center / contain no-repeat !important; }
+html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-1cs54wo-container img { visibility:hidden; }
+.framer-bz1hm8 .framer-rGRSH { mask:none !important; -webkit-mask:none !important; background:transparent !important; }
+.framer-bz1hm8 .framer-rGRSH > :not(.hva-case-hero-mark) { display:none !important; }
+.framer-bz1hm8 .hva-case-hero-mark { display:block; width:100%; height:100%; object-fit:contain; }
+.framer-oaxwmf .framer-100pa6r, .framer-r5mkys > [hidden] { display:none !important; }
+
+.framer-bz1hm8 .framer-1epvbli-container .framer-66t5mt { display:none !important; }
+@media (max-width:500px) {
+ .framer-bz1hm8 .framer-r5mkys > div { min-width:0; }
+ .framer-bz1hm8 .framer-r5mkys span { font-size:clamp(19px,5.8vw,30px) !important; white-space:normal !important; }
+}
+
+@media (max-width:809px) {
+ html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-i9ru82 { display:none !important; }
+ html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-ofljeu { visibility:visible !important; }
+}

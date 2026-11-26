@@ -49,9 +49,9 @@ def parse(slug):
  for a in node.all('a'):
   if a.text().startswith('Open testimonial'):d['testimonial']=a.attrs['href']
  return d
-slugs=['top-tier-crm-transformation-program-real-estate-operations','premium-advice-training-keepzen-digital-academy','tarik-rami-immobilier','healthcare-ai-receptionist-crm','multilingual-whatsapp-ai-agent']
+slugs=[case['slug'] for case in json.loads((ROOT/'content/case-studies.json').read_text(encoding='utf8'))]
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: data=list(pool.map(parse,slugs))
-assets=ROOT/'public/assets/images/case-studies';assets.mkdir(exist_ok=True)
+assets=ROOT/'content/case-studies-import';assets.mkdir(exist_ok=True)
 from PIL import Image
 from io import BytesIO
 for case in data:
@@ -63,15 +63,15 @@ import hashlib
 seen={}
 for case in data:
  for im in [case['hero'],*case['images'],*([case['logo']] if 'logo' in case else [])]:
-  file=ROOT/'public'/im['path'].lstrip('/');digest=hashlib.sha256(file.read_bytes()).hexdigest()
+  file=assets/Path(im['path']).name;digest=hashlib.sha256(file.read_bytes()).hexdigest()
   if digest in seen:
    previous=seen[digest]
    if im['path']!=previous:file.unlink();im['path']=previous
   else:seen[digest]=im['path']
 # Smaller gallery textures avoid decoding the full detail images in the WebGL menu.
 for case in data:
- source=ROOT/'public'/case['hero']['path'].lstrip('/')
+ source=assets/Path(case['hero']['path']).name
  file=assets/(case['slug']+'-gallery.webp')
  image=Image.open(source);image.thumbnail((1024,768));image.save(file,'WEBP',quality=82,method=6)
  case['galleryImage']='/assets/images/case-studies/'+file.name
-(ROOT/'public/assets/case-studies.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
+(ROOT/'content/case-studies.import.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')

@@ -12,3 +12,5 @@ preview-error.log
 preview-output.log
 dependency-audit.local.json
 update-analysis-tools.py
+content/case-studies.import.json
+content/case-studies-import/

@@ -1,23 +1,27 @@
+import projects from "./hva-case-gallery-data.mjs";
 // Load the React/WebGL island only as the existing gallery approaches the viewport.
-const selector = '.framer-b0D5J > .framer-cbw253';
+const selector = '.framer-b0D5J > [data-hva-project-gallery]';
 for (const href of ['/assets/css/hva-project-gallery-layout.css', '/assets/js/hva-project-gallery.css']) {
   const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.append(link);
 }
 const hosts = new Set();
 const mounted = new Map();
 let modulePromise;
-const projects = [["/assets/images/case-studies/top-tier-crm-transformation-program-real-estate-operations-gallery.webp", "ImmoWorld performance dashboard showing lead, deal and activity reporting."], ["/assets/images/case-studies/premium-advice-training-keepzen-digital-academy-gallery.webp", "Premium Advice & Training learner workspace showing course access and progress."], ["/assets/images/case-studies/tarik-rami-immobilier-gallery.webp", "Tarik Rami Immobilier opportunities workspace showing pipeline stages, owners and next actions."], ["/assets/images/case-studies/healthcare-ai-receptionist-crm-gallery.webp", "AI receptionist appointments workspace showing administrative scheduling and staff handoff controls."], ["/assets/images/case-studies/multilingual-whatsapp-ai-agent-gallery.webp", "Two ImmoWorld WhatsApp phone screens showing French and Dutch lead workflows in Tangier"]];
 function fallback(host) {
   const grid = document.createElement('div');
   grid.className = 'hva-project-fallback';
   grid.setAttribute('aria-label', 'Published project interfaces');
-  projects.forEach(([file, title]) => {
+  projects.forEach(project => {
+    const link = document.createElement('a');
+    link.href = project.link;
+    link.setAttribute('aria-label', project.title + ' — ' + project.status);
     const img = document.createElement('img');
-    img.src = file;
-    img.alt = `${title} — interface concept`;
+    img.src = project.image;
+    img.alt = project.alt;
     img.width = 800; img.height = 600;
     img.loading = 'lazy'; img.decoding = 'async';
-    grid.append(img);
+    link.append(img);
+    grid.append(link);
   });
   host.append(grid);
 }
@@ -46,12 +50,39 @@ const visibility = new IntersectionObserver(entries => entries.forEach(async ent
     console.warn('Project gallery unavailable; showing interface previews.');
   }
 }), {rootMargin: '120px 0px', threshold: 0});
+function addClientLogos(host) {
+  const target = host.parentElement.querySelector('.framer-1nzmsjc');
+  if (!target || target.querySelector('.hva-case-logo-strip')) return;
+  const strip = document.createElement('div');
+  strip.className = 'hva-case-logo-strip';
+  const track = document.createElement('div');
+  track.className = 'hva-case-logo-track';
+  const group = document.createElement('div');
+  group.className = 'hva-case-logo-group';
+  for (const project of projects.filter(project => project.logo)) {
+    const image = document.createElement('img');
+    image.className = 'hva-case-logo-mark';
+    image.dataset.surface = project.logoSurface;
+    image.src = project.logo;
+    image.alt = project.title;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    group.append(image);
+  }
+  const duplicate = group.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  track.append(group, duplicate, duplicate.cloneNode(true));
+  strip.append(track);
+  target.append(strip);
+}
+
 function initialize(host) {
   if (hosts.has(host)) return;
   hosts.add(host);
   host.dataset.hvaProjectGallery = 'true';
   host.replaceChildren();
   fallback(host);
+  addClientLogos(host);
   visibility.observe(host);
 }
 

@@ -29,7 +29,9 @@ function visit(directory) {
         return "<a" + fixed + ">" + content + "</a>";
       });
       after = after.replace(/<script\b[^>]*data-hva-contact[^>]*><\/script>/g, "");
-      after = after.replace("</head>", `<script src="${clientPath}" defer data-hva-contact></script></head>`);
+      if (!after.includes('class="hva-case-page"')) {
+        after = after.replace("</head>", `<script src="${clientPath}" defer data-hva-contact></script></head>`);
+      }
       after = after.replace(/<form\b[^>]*class="framer-(?:txifz4|vswvir)"[^>]*>/g, (tag) => {
         const clean = tag.replace(/\s(?:action|method|enctype)="[^"]*"/g, "");
         return clean.slice(0, -1) + ' action="mailto:contact@hivevaultarc.com" method="post" enctype="text/plain">';

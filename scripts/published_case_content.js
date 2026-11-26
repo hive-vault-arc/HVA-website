@@ -15,7 +15,6 @@ function applyPublishedCaseContent(r=document) {
  if((location.pathname==='/'||location.pathname==='/index.html')&&r!==document&&!r.closest?.('section.framer-oaxwmf')&&!r.querySelector?.('section.framer-oaxwmf'))return;
  const cases=PUBLISHED_CASES;
  const detailIndex=cases.findIndex(project=>location.pathname.includes('/cases/'+project.slug));
- const short=['Custom CRM software','Digital learning platform','Property and client platform','Administrative workflow demo','WhatsApp lead automation'];
  const set=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value;};
  const root=document.querySelector('main')||document;
  root.querySelectorAll('a[href]').forEach(a=>{
@@ -41,7 +40,7 @@ function applyPublishedCaseContent(r=document) {
   });
   document.querySelectorAll('h1,h2,p').forEach(p=>{
    const text=p.textContent.trim();
-   if(text==='Case studies (15)'){const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())n.nodeValue=n.nodeValue.replace(/15/g,'5');}
+   if(/^(?:case studies|études de cas)\s*\(\d+\)$/i.test(text)){const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())n.nodeValue=n.nodeValue.replace(/\d+/g,String(cases.length));}
    if(text.toUpperCase()==='STRATEGIES & INSIGHTS.')set(p,'SELECTED CASE STUDIES');
    if(text==='Expert insights on web design, branding, and digital strategy to help your business stand out.'){set(p,'Explore the software, platforms and automation workflows we have delivered.');p.style.color='#bfc8d4';}
   });
@@ -49,6 +48,7 @@ function applyPublishedCaseContent(r=document) {
  // Main selected-case feature: use the real ImmoWorld record in the existing left/right cards.
  const c=cases[0], feature=document.querySelector('section.framer-oaxwmf');
  if(feature) {
+  feature.querySelectorAll('.framer-100pa6r').forEach(chart=>{chart.hidden=true;});
   const preview=feature.querySelector('a.framer-ktw68i');
   const panel=preview?.closest('.framer-oaxwmf');
   if(panel)updateRelatedCases(root,cases,panel,'a.framer-lux5qc');
@@ -56,15 +56,19 @@ function applyPublishedCaseContent(r=document) {
    const text=p.textContent.replace(/\s+/g,' ').trim();
    if(text.startsWith('Replaced Immoworld'))set(p,c.summary);
    if(text==='Replacing existing software with a custom CRM')set(p,c.challenge);
-   if(text==='Leads saved and notified')set(p,'Faster lead response');
-   if(text==='Tasks tracked across all teams')set(p,'Tour-to-lease conversion');
-   if(text==='Efficiency')set(p,'Shared team visibility');
    if(text.startsWith('Instead of adding more')&&!p.querySelector('p'))set(p,c.quote);
    if(text==='Moetacim Mossaoui')set(p,'ImmoWorld');
    if(text==='CEO of Immoworld Real Estate')set(p,c.attribution);
   });
-  const metricRoot=feature.querySelector('.framer-pa5o4v');
-  if(metricRoot) [...metricRoot.children].forEach((item,i)=>{const number=item.querySelector('span');if(number)set(number,['40%','25%','100%'][i]||'');item.querySelectorAll('p').forEach(p=>{if(p.textContent.trim()==='X')set(p,'%');});});
+  feature.querySelectorAll('.framer-pa5o4v').forEach(metricRoot=>{
+   [...metricRoot.children].forEach((item,index)=>{
+    const metric=c.metrics[index];
+    if(!metric){item.hidden=true;return;}
+    set(item.querySelector('span'),metric.value);
+    const labels=[...item.querySelectorAll('p')];
+    labels.forEach((label,position)=>set(label,position===labels.length-1?metric.title:''));
+   });
+  });
  }
  // Existing detail template, including screenshots, narrative, review, stack and counters.
  const i=detailIndex;
@@ -74,7 +78,14 @@ function applyPublishedCaseContent(r=document) {
  updateCaseBooking(root);
  updateRelatedCases(root,cases.filter(project=>project.slug!==d.slug));
 
- root.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if([d.title,'Case study'].includes(h.textContent.trim()))set(h,d.client||d.title);});
+ root.querySelectorAll('.framer-1w3ey92 h1').forEach(title=>{
+  const value=d.client||d.title;
+  if(title.textContent.trim()===value)return;
+  const logo=title.querySelector('.hva-detail-client-logo');
+  title.replaceChildren(...(logo?[logo]:[]),document.createTextNode(value));
+ });
+ root.querySelectorAll('.framer-bz1hm8 .framer-n6bf18 p').forEach(p=>set(p,d.summary));
+ root.querySelectorAll('.framer-bz1hm8 .framer-76q1s6 p').forEach(p=>set(p,d.challenge));
  document.querySelectorAll('a.framer-jRhiv').forEach(link=>{
   link.setAttribute('data-hva-support-brand','');
   link.querySelectorAll('img').forEach(img=>{img.alt='';});
@@ -90,7 +101,22 @@ function applyPublishedCaseContent(r=document) {
   logo.dataset.surface=d.client==='ImmoWorld'?'dark':'light';
   title.prepend(logo);
  });
+ const updateImage=(img,asset)=>{
+  if(img.getAttribute('src')!==asset.path)img.src=asset.path;
+  if(img.hasAttribute('srcset'))img.removeAttribute('srcset');
+  if(img.hasAttribute('sizes'))img.removeAttribute('sizes');
+  if(img.alt!==asset.alt)img.alt=asset.alt;
+ };
  root.querySelectorAll('.framer-bz1hm8').forEach(frame=>{
+  frame.querySelectorAll('.framer-ofljeu .framer-1cs54wo-container img').forEach(img=>updateImage(img,d.hero));
+  frame.querySelectorAll('.framer-rGRSH').forEach(mark=>{
+   if(!d.logo||mark.querySelector('.hva-case-hero-mark'))return;
+   const image=document.createElement('img');
+   image.className='hva-case-hero-mark';
+   image.src=d.logo.path;
+   image.alt=d.client;
+   mark.append(image);
+  });
   const visual=frame.querySelector('.framer-i9ru82');
   if(!visual||visual.hasAttribute('data-hva-project-hero'))return;
   visual.setAttribute('data-hva-project-hero','');
@@ -106,13 +132,16 @@ function applyPublishedCaseContent(r=document) {
  root.querySelectorAll('p').forEach(p=>{
   const text=p.textContent.trim();
   if(text.startsWith('We redesigned operational workflows and deployed AI systems'))set(p,d.summary);
-  if(text==='AI Workflow')set(p,short[i]);
-  if(text==='AI Workflow Analysis, AI Workflow Automation')set(p,short[i]);
+  if(text==='AI Workflow')set(p,d.modules[0]||d.industry);
+  if(text==='AI Workflow Analysis, AI Workflow Automation')set(p,d.modules[0]||d.industry);
   if(text==='System Walkthrough')set(p,'Project interface');
   if(text==='Infrastructure Technology')set(p,d.industry);
-  if(text==='Custom CRM software')set(p,short[i]);
+  if(text==='Custom CRM software')set(p,d.modules[0]||d.industry);
   if(text==='Fragmented tools and manual coordination slowed execution as operational complexity increased.')set(p,d.challenge);
   if(text.startsWith('Workflows depended on manual decisions'))set(p,d.challenge);
+ });
+ root.querySelectorAll('.framer-4yr5zm .framer-1h9f8cm p').forEach(p=>{
+  if(/the problem/i.test(p.textContent))set(p,'(HVA — THE PROBLEM)');
  });
  const narrative=root.querySelector('.framer-2arhoz');
  if(narrative&&!narrative.hasAttribute('data-hva-case-copy')) {
@@ -134,14 +163,19 @@ function applyPublishedCaseContent(r=document) {
   img.alt=walkthrough.alt;
   img.style.objectFit='contain';
  });
- const counters=root.querySelector('.framer-r5mkys');
- if(counters) {
+ root.querySelectorAll('.framer-r5mkys').forEach(counters=>{
   const metrics=d.metrics.filter(m=>m.label!=='Published benchmark').slice(0,3);
-  [...counters.children].forEach((card,index)=>{const m=metrics[index];if(!m){card.style.display='none';return;}const num=card.querySelector('span');set(num,m.value);const label=card.querySelector('p');set(label,m.title);});
- }
+  [...counters.children].forEach((card,index)=>{const m=metrics[index];if(!m){card.hidden=true;return;}const num=card.querySelector('span');set(num,m.value);const label=card.querySelector('p');set(label,m.title);if(label&&label.title!==m.label)label.title=m.label;});
+ });
+ root.querySelectorAll('.framer-10vdzt9 .framer-1h9f8cm p').forEach(p=>{
+  if(/QTF|WDX/i.test(p.textContent))set(p,p.textContent.replace(/QTF®?|WDX®?/gi,'HVA'));
+ });
  const review=root.querySelector('.framer-1t1jvzo-container p');
  if(review) {
   set(review,d.quote||d.status);
+  if(d.testimonial&&!review.parentElement.querySelector('[data-hva-case-testimonial]')){
+   const link=document.createElement('a');link.dataset.hvaCaseTestimonial='';link.href=d.testimonial;link.textContent='Client testimonial (PDF)';review.after(link);
+  }
   set(root.querySelector('.framer-136ei32 p'),d.quote?(d.reviewer||d.client):'Project status');
   set(root.querySelector('.framer-1clal68 p'),d.quote?d.attribution:'');
  }

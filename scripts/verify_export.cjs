@@ -2,9 +2,24 @@ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypt
 const root=path.join(__dirname,"..","public"),origin="https://hivevaultarc.com";
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 const all=files(root),pages=all.filter(f=>f.endsWith(".html")),errors=[],canonicals=new Set();
+const studies=require("../content/case-studies.json");
+const caseFiles=studies.map(({slug})=>`${slug}.html`).sort();
+const actualCases=fs.readdirSync(path.join(root,"cases")).filter(name=>name.endsWith(".html")).sort();
+if(JSON.stringify(caseFiles)!==JSON.stringify(actualCases))errors.push("Case routes do not match the published case collection");
+const caseLinks=new Set(caseFiles.map(file=>"/cases/"+file));
+const inheritedCopy=/Clandestine|Clutch|NorthGrid Logistique|Quantum Corp|Hive Vault Arc Corp\.|\b(?:QTF|WDX)®|\b1\.5k reviews|40\+ clients/i;
 let generated=0;
 for(const file of pages){
  const html=fs.readFileSync(file,"utf8"),label=path.relative(root,file);
+ const visible=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,"");
+ if(inheritedCopy.test(visible))errors.push(label+": inherited template copy");
+ for(const match of visible.matchAll(/\bhref="(\/cases\/[^"#?]+\.html)"/g)){
+  if(!caseLinks.has(match[1]))errors.push(label+": unpublished case link "+match[1]);
+ }
+ if(label.startsWith("cases"+path.sep)){
+  const study=studies.find(({slug})=>label==="cases"+path.sep+slug+".html");
+  if(!study||!html.includes('--hva-case-image:url("'+study.hero.path+'")')||!html.includes('framer-bz1hm8'))errors.push(label+": case detail must use its published image in the original Framer layout");
+ }
  const canonical=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
  if(canonical.length!==1||!canonical[0][1].startsWith(origin+"/"))errors.push(label+": canonical missing/invalid");
  else canonicals.add(canonical[0][1]);
@@ -15,7 +30,7 @@ for(const file of pages){
   if(hash&&crypto.createHash("sha256").update(fs.readFileSync(asset)).digest("hex").slice(0,20)!==hash)errors.push(label+": generated asset fingerprint mismatch "+match[1]);
   generated++;
  }
- if(!/data-hva-contact/.test(html))errors.push(label+": contact adapter missing");
+ if(!/class="hva-case-page"/.test(html)&&!/data-hva-contact/.test(html))errors.push(label+": contact adapter missing");
  for(const match of html.matchAll(/<video\b[^>]*src="([^"]+)"/g)){
   const url=match[1].split("?")[0];
   if(/^(?:\/|\.\.?\/)/.test(url)){

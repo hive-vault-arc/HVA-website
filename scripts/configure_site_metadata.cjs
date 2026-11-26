@@ -27,7 +27,7 @@ for(const file of pages){
   const english=french?(current==="/fr"?"/":current.slice(3)):current;
   const translated=english==="/"?"/fr":"/fr"+english;
   let html=fs.readFileSync(file,"utf8");
-  const title = titles[english] ? titles[english][french ? 1 : 0] + " | Hive Vault Arc" : null;
+  const title = !html.includes('class="hva-case-page"') && titles[english] ? titles[english][french ? 1 : 0] + " | Hive Vault Arc" : null;
   if (title) html=html.replace(/<title>[\s\S]*?<\/title>/i,"<title>"+escape(title)+"</title>");
   html=html.replace(/<link\b[^>]*>/g,tag=>{
     if(/\brel=["']canonical["']/i.test(tag)||/\bhreflang=/i.test(tag))return "";

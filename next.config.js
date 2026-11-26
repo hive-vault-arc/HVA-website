@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const studies = require("./content/case-studies.json");
 
 function exportedHtmlPages(directory, prefix = "") {
   return fs.readdirSync(directory, { withFileTypes: true })
@@ -26,7 +27,13 @@ const nextConfig = {
   async rewrites() {
     // Framer changes links to clean paths after hydration. Serve the matching
     // export on a direct visit or refresh while retaining existing .html URLs.
-    return [{ source: "/", destination: "/index.html" }, ...exportedHtmlPages(path.join(__dirname, "public")).map((page) => ({
+    const aliases = [
+      { source: "/privacy-policy", destination: "/policy.html" },
+      { source: "/mentions-legales", destination: "/legal.html" },
+      { source: "/case-studies", destination: "/cases.html" },
+      ...studies.map(({ slug }) => ({ source: `/case-studies/${slug}`, destination: `/cases/${slug}.html` })),
+    ];
+    return [...aliases, { source: "/", destination: "/index.html" }, ...exportedHtmlPages(path.join(__dirname, "public")).map((page) => ({
       source: `/${page.replace(/\.html$/, "")}`,
       destination: `/${page}`,
     }))];

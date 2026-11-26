@@ -1,0 +1,29 @@
+.hva-case-page{--case-ink:#142034;--case-muted:#526071;--case-line:#dce4eb;--case-accent:#e8a838;--case-navy:#0c1625;color:var(--case-ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.hva-case-page{margin:0;background:#f5f7fa}
+.hva-case-page *{box-sizing:border-box}
+.hva-case-container{width:min(100% - 40px,1120px);margin-inline:auto}
+.hva-case-page a{color:inherit}
+.hva-case-page a:focus-visible,.hva-case-menu summary:focus-visible{outline:3px solid #ad6514;outline-offset:4px}
+.hva-case-skip{position:absolute;top:1rem;left:1rem;background:#fff;padding:12px;z-index:2;transform:translateY(-200%)}
+.hva-case-skip:focus{transform:none}
+.hva-case-header,.hva-case-footer{background:var(--case-navy);color:#f8fafc}
+.hva-case-header .hva-case-container,.hva-case-footer .hva-case-container{display:flex;align-items:center;gap:20px;justify-content:space-between;padding-block:16px}
+.hva-case-header img{display:block;object-fit:contain}
+.hva-case-header nav{display:flex;flex-wrap:wrap;gap:12px 22px}
+.hva-case-header nav a,.hva-case-footer a{font-size:.95rem;text-decoration:none}
+.hva-case-header nav a:hover,.hva-case-footer a:hover{text-decoration:underline}
+.hva-case-menu{display:none}
+.hva-case-page main{padding-block:clamp(26px,5vw,64px)}
+.hva-case-page h1,.hva-case-page h2{line-height:1.18;margin:0 0 .55em;letter-spacing:-.035em}
+.hva-case-page h1{font-size:clamp(2rem,5vw,3.75rem);overflow-wrap:anywhere}
+.hva-case-page h2 h2{font-size:clamp(1.55rem,3vw,2.4rem)}
+.hva-case-page p{margin:0 0 1em}
+.hva-case-page section,.hva-case-page article>figure,.hva-case-page article>div{margin-block:28px}
+@media(max-width:720px){
+ .hva-case-container{width:calc(100% - 28px)}
+ .hva-case-header .hva-case-desktop{display:none}
+ .hva-case-menu{display:block;position:relative}
+ .hva-case-menu summary{cursor:pointer;padding:10px}
+ .hva-case-menu nav{position:absolute;z-index:1;right:0;top:100%;width:min(230px,75vw);padding:16px;flex-direction:column;border-radius:12px;background:#18263a}
+ .hva-case-footer .hva-case-container{justify-content:flex-start;flex-wrap:wrap}
+}
