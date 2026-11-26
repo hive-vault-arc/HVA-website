@@ -39,6 +39,12 @@ a.framer-93PRb {
   background-position: center;
 }
 
+body:has(.framer-tiukq3) .framer-lmhtya a.framer-93PRb,
+body[data-hva-dark-header] .framer-lmhtya a.framer-93PRb {
+  background-color: transparent;
+  background-image: url("../images/HVAlogo-header.png?v=1");
+}
+
 a.framer-93PRb:focus-visible {
   outline: 2px solid var(--hva-amber);
   outline-offset: 4px;
@@ -299,6 +305,11 @@ section.framer-oaxwmf .framer-1qvqq88 [data-framer-name="Vector logo"] {
   object-fit: contain !important;
 }
 
+/* Hide empty export links if the template re-creates them. */
+a:empty:is([href$="/404.html"], [href$="/-een8ZXusz.html"]) {
+  display:none!important;
+}
+
 /* Generic platform homepages are export placeholders, not HVA profiles. */
 a:is([href="https://x.com"],[href="https://x.com/"],[href="https://facebook.com"],[href="https://facebook.com/"],[href="https://youtube.com"],[href="https://youtube.com/"],[href="https://linkedin.com"],[href="https://linkedin.com/"],[href="https://instagram.com"],[href="https://instagram.com/"],[href="https://pinterest.com"],[href="https://pinterest.com/"]) {
   display: none !important;
@@ -482,7 +493,38 @@ section.framer-1sdvygc svg.hva-tech-glyph {
 section.framer-1pz32rp .framer-hbs7dp > .framer-c1ihhw > .framer-1xjo9ph-container { display: none !important; }
 
 /* Keep the white and gold client logo legible on the case header. */
-.framer-8zNhp .hva-immoworld-logo { display:block; width:183px; height:60px; max-width:75%; object-fit:contain; padding:7px 10px; box-sizing:border-box; background:#0B1726; border-radius:8px; }
+/* Keep the ImmoWorld mark and its attribution together beneath the quote. */
+.framer-8zNhp .framer-1he163q:has(> .hva-immoworld-logo) {
+  display:grid;
+  grid-template-columns:clamp(88px, 10vw, 132px) minmax(0, 1fr);
+  grid-template-rows:auto auto;
+  align-items:center;
+  column-gap:12px;
+  row-gap:3px;
+}
+.framer-8zNhp .framer-1he163q > .hva-immoworld-logo {
+  display:block;
+  grid-row:1 / span 2;
+  grid-column:1;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.framer-8zNhp .framer-1he163q:has(> .hva-immoworld-logo) > :is(.framer-1mpzv7v, .framer-1rufir1) {
+  grid-column:2;
+  width:auto;
+  min-width:0;
+}
+.framer-8zNhp .framer-1he163q:has(> .hva-immoworld-logo) > .framer-1mpzv7v {
+  align-self:end;
+}
+.framer-8zNhp .framer-1he163q:has(> .hva-immoworld-logo) > .framer-1rufir1 {
+  align-self:start;
+}
+.framer-8zNhp .framer-1he163q:has(> .hva-immoworld-logo) .framer-1rufir1 p {
+  --framer-text-color:#a8b4c2 !important;
+}
+.framer-8zNhp .framer-1jipq33:has(> .framer-14dwfkq:only-child) { justify-content:flex-end; }
 
 /* Enlarge the benchmark emblem without changing the card layout. */
 .framer-tErQo .framer-1qvqq88 .framer-815i92 { width:60px!important; height:54px!important; }
@@ -679,3 +721,156 @@ section.framer-1l3cdkc div:has(> img[src*="image-52659a2a"]) { background: url('
 /* Let the original info popups expand to fit their explanatory copy. */
 section.framer-1l3cdkc .framer-gzlTn .framer-7d30gq { height:auto!important; min-height:0; }
 section.framer-1l3cdkc .framer-gzlTn .framer-x52jmo { max-width:calc(100vw - 90px); }
+
+/* Use one screenshot in the original detail hero frame. */
+.framer-bz1hm8:has([data-hva-project-hero]) .framer-ofljeu { visibility:hidden; }
+.framer-i9ru82[data-hva-project-hero] { display:grid; place-items:center; overflow:hidden; background:#f4f5f6; padding:clamp(10px, 1.4vw, 22px); }
+.framer-i9ru82[data-hva-project-hero] > img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+
+.framer-i9ru82[data-hva-project-hero] > img { border-radius:12px; }
+.hva-detail-client-logo { display:block; width:auto; max-width:min(150px, 100%); height:45px; object-fit:contain; object-position:left center; margin-bottom:14px; }
+.hva-detail-client-logo[data-surface="dark"] { background:#102333; border-radius:8px; padding:5px 9px; }
+a[data-hva-support-brand] .framer-5kfvwd { background:url('/assets/images/HVAlogo-header.png') center / contain no-repeat; }
+a[data-hva-support-brand] .framer-5kfvwd img { visibility:hidden; }
+
+section[data-hva-related-ready] :is(a.framer-1by4a2s,a.framer-lux5qc)[hidden] { display:none!important; }
+section[data-hva-related-ready] .framer-1b2vm7u img { object-fit:contain!important; }
+
+[data-hva-related-logo] > * { display:none!important; }
+
+[data-hva-related-logo]:is([data-hva-logo-surface="light"], [data-hva-logo-surface="dark"])::before {
+  content:"";
+  flex:none;
+  width:min(158px, 78%);
+  height:56px;
+  border:1px solid rgb(10 21 35 / 12%);
+  border-radius:12px;
+  background:#fff var(--hva-preview-logo) center / calc(100% - 24px) auto no-repeat;
+  box-shadow:0 4px 14px rgb(8 18 31 / 28%);
+}
+
+[data-hva-related-logo][data-hva-logo-surface="dark"]::before {
+  background-color:#101d2c;
+  border-color:rgb(255 255 255 / 18%);
+}
+
+[data-hva-related-logo][data-hva-logo-shape="square"]::before {
+  width:64px;
+  height:64px;
+  background-size:76% 76%;
+}
+
+section.framer-1vbaxy8 .framer-1dvf227 { display:none!important; }
+section.framer-1vbaxy8 .hva-booking-photo-caption { color:#fff!important; --framer-text-color:#fff!important; text-shadow:0 1px 4px #091321; }
+
+section.framer-1vbaxy8 .framer-ngodqz { display:none!important; }
+
+/* Keep the open navigation below its toggle and inside the viewport. */
+.framer-qXLm1.framer-v-1vb0lnl > .framer-j29sji {
+  top:calc(100% + clamp(10px, 2vh, 20px)) !important;
+  bottom:auto !important;
+  right:0 !important;
+  left:auto !important;
+  width:min(448px, calc(100vw - 24px)) !important;
+}
+.framer-qXLm1 nav.framer-1530zrj {
+  box-sizing:border-box;
+  width:100%;
+  max-height:calc(100vh - 110px);
+  max-height:max(64px, calc(100dvh - 110px - env(safe-area-inset-bottom, 0px)));
+  padding:clamp(16px, 3vw, 36px);
+  gap:clamp(16px, 4vh, 36px);
+  justify-content:flex-start;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  color:#fff !important;
+}
+.framer-qXLm1 nav.framer-1530zrj :is(a, p, span, .framer-text, .framer-zk9kdz) {
+  --framer-text-color:#fff !important;
+  color:#fff !important;
+}
+.framer-qXLm1 nav.framer-1530zrj .framer-h6ormv {
+  width:100%;
+  min-width:0;
+}
+.framer-qXLm1 nav.framer-1530zrj :is(.framer-h6ormv .framer-text, a[href^="mailto:"]) {
+  max-width:100%;
+  font-size:clamp(15px, 3.6vw, 28px) !important;
+  overflow-wrap:anywhere;
+}
+.framer-qXLm1 nav.framer-1530zrj .framer-zk9kdz > div {
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.framer-qXLm1 nav.framer-1530zrj .framer-v3ciib {
+  display:none !important;
+}
+
+/* Preserve the start of each service step when its content exceeds the scroll panel. */
+.framer-1rtq71h .framer-ZPbsb {
+  justify-content:safe center;
+}
+.framer-1rtq71h .framer-ZPbsb .framer-1inyz7f {
+  align-items:baseline;
+  gap:0.55em;
+  max-width:100%;
+  overflow:visible;
+  padding-block:2px;
+}
+.framer-1rtq71h .framer-ZPbsb .framer-1shp3z9 {
+  flex-shrink:0;
+}
+.framer-1rtq71h .framer-ZPbsb :is(.framer-1shp3z9, .framer-1nte2mg) p.framer-text {
+  line-height:1.35;
+}
+
+/* Client logos below the project sphere. */
+.framer-b0D5J .framer-1nzmsjc > .framer-fsc5mi-container { display:none; }
+.hva-case-logo-strip {
+  width:min(100%, 660px);
+  height:110px;
+  display:grid;
+  align-items:center;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.hva-case-logo-track {
+  display:flex;
+  width:max-content;
+  animation:hva-case-logo-scroll 24s linear infinite;
+}
+.hva-case-logo-group {
+  display:flex;
+  align-items:center;
+  gap:clamp(14px, 4vw, 44px);
+  padding-inline-end:clamp(14px, 4vw, 44px);
+}
+.hva-case-logo-mark {
+  width:clamp(74px, 15vw, 126px);
+  height:44px;
+  padding:6px 9px;
+  box-sizing:border-box;
+  border-radius:8px;
+  object-fit:contain;
+  background:#fff;
+}
+.hva-case-logo-mark[data-surface="dark"] { background:#102333; }
+.hva-case-logo-strip:hover .hva-case-logo-track { animation-play-state:paused; }
+@keyframes hva-case-logo-scroll { to { transform:translateX(-33.333333%); } }
+@media (prefers-reduced-motion:reduce) {
+  .hva-case-logo-strip { mask-image:none; justify-items:center; }
+  .hva-case-logo-track { animation:none; }
+  .hva-case-logo-group { padding-inline-end:0; gap:8px; }
+  .hva-case-logo-group[aria-hidden] { display:none; }
+}
+
+/* Remove the slogan tickers from the landing page variants. */
+.framer-oaxwmf > .framer-ei8a82,
+.framer-u4tdaf .framer-1tamroa > .framer-1g2zxku,
+.framer-qhlzbo > .framer-1bev2a4,
+.framer-1dhn5up > .framer-ppphqz { display:none !important; }
+
+.framer-1wdduda-container,
+body[data-hva-dark-header] .framer-w0jz0q-container,
+body[data-hva-dark-header] .framer-yxtven > img.framer-19274t9 { display:none !important; }

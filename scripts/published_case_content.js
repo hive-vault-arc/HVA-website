@@ -2,12 +2,14 @@
 function applyPublishedCaseContent(r=document) {
  if((location.pathname==='/'||location.pathname==='/index.html')&&r!==document&&!r.closest?.('section.framer-oaxwmf')&&!r.querySelector?.('section.framer-oaxwmf'))return;
  const cases=PUBLISHED_CASES;
+ const detailIndex=cases.findIndex(project=>location.pathname.includes('/cases/'+project.slug));
  const old=['orbitra-systems','cinderbay-retail-group','vectorlane-mobility-network','lumenarc-energy','heliodesk-platforms'];
  const names=['Orbitra Systems','CinderBay Retail Group','VectorLane Mobility Network','LumenArc Energy','HelioDesk Platforms'];
  const short=['Custom CRM software','Digital learning platform','Property and client platform','Administrative workflow demo','WhatsApp lead automation'];
  const set=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value;};
  const root=document.querySelector('main')||document;
  root.querySelectorAll('a[href]').forEach(a=>{
+  if(detailIndex>=0&&a.closest('section.framer-1cqxolh'))return;
   const href=a.getAttribute('href')||'';
   if(/cases\/(ironpeak-industrial-manufacturing|northbridge-education)/.test(href)) {
    const parent=a.parentElement;const target=parent?.className?.includes('-container')&&parent.children.length===1?parent:a;
@@ -27,15 +29,10 @@ function applyPublishedCaseContent(r=document) {
    a.querySelectorAll('p').forEach(p=>{if(/^(Cogni|Logix|MindX|Pulse|Synth|NovaA)$/.test(p.textContent.trim())) {const n=['Cogni','Logix','MindX','Pulse','Synth','NovaA'].indexOf(p.textContent.trim());set(p,c.integrations[n]||'');}});
   }
  });
- const imageNames=['image-694703c6.jpg','image-ed30adcb.png','image-6748fe3b.png','image-27341a9f.png','image-1e157d6d.png'];
  if(location.pathname==='/cases'||location.pathname==='/cases.html') {
   document.querySelectorAll('.framer-11fiuoo .framer-uisoM').forEach((frame,n)=>{
    const layer=frame.querySelector('.framer-1ogzk7i'),item=cases[n];
    if(layer&&item&&!layer.hasAttribute('data-hva-case-visual')){layer.setAttribute('data-hva-case-visual','');layer.style.background='#091321 url("'+item.hero.path+'") center / contain no-repeat';}
-  });
-  document.querySelectorAll('[style*="background-image"]').forEach(el=>{
-   const n=imageNames.findIndex(name=>el.style.backgroundImage.includes(name));
-   if(n>=0){el.style.backgroundImage='url("'+cases[n].hero.path+'")';el.style.backgroundSize='contain';el.style.backgroundRepeat='no-repeat';if(matchMedia('(prefers-reduced-motion: reduce)').matches)el.style.clipPath='none';}
   });
   document.querySelectorAll('h1,h2,p').forEach(p=>{
    const text=p.textContent.trim();
@@ -47,6 +44,9 @@ function applyPublishedCaseContent(r=document) {
  // Main selected-case feature: use the real ImmoWorld record in the existing left/right cards.
  const c=cases[0], feature=document.querySelector('section.framer-oaxwmf');
  if(feature) {
+  const preview=feature.querySelector('a.framer-ktw68i');
+  const panel=preview?.closest('.framer-oaxwmf');
+  if(panel)updateRelatedCases(root,cases,panel,'a.framer-lux5qc');
   feature.querySelectorAll('p').forEach(p=>{
    const text=p.textContent.replace(/\s+/g,' ').trim();
    if(text.startsWith('Replaced Immoworld'))set(p,c.summary);
@@ -62,18 +62,48 @@ function applyPublishedCaseContent(r=document) {
   if(metricRoot) [...metricRoot.children].forEach((item,i)=>{const number=item.querySelector('span');if(number)set(number,['40%','25%','100%'][i]||'');item.querySelectorAll('p').forEach(p=>{if(p.textContent.trim()==='X')set(p,'%');});});
  }
  // Existing detail template, including screenshots, narrative, review, stack and counters.
- const i=cases.findIndex(c=>location.pathname.includes('/cases/'+c.slug));
+ const i=detailIndex;
  if(i<0)return;
  const d=cases[i];
+ updateNextCase(root,cases[(i+1)%cases.length]);
+ updateCaseBooking(root);
+ updateRelatedCases(root,cases.filter(project=>project.slug!==d.slug));
+
  root.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if(h.textContent.trim()===d.title||h.textContent.trim()==='Orbitra Systems')set(h,d.client||d.title);});
- const visual=root.querySelector('.framer-i9ru82');
- if(visual&&!visual.hasAttribute('data-hva-case-visual')){visual.setAttribute('data-hva-case-visual','');visual.style.background='#091321 url("'+d.hero.path+'") center / contain no-repeat';}
+ document.querySelectorAll('a.framer-jRhiv').forEach(link=>{
+  link.setAttribute('data-hva-support-brand','');
+  link.querySelectorAll('img').forEach(img=>{img.alt='';});
+ });
+ root.querySelectorAll('.framer-1w3ey92 h1').forEach(title=>{
+  if(!d.logo||title.querySelector('.hva-detail-client-logo'))return;
+  const logo=document.createElement('img');
+  logo.className='hva-detail-client-logo';
+  logo.src=d.logo.path;
+  logo.alt='';
+  logo.width=d.logo.width;
+  logo.height=d.logo.height;
+  logo.dataset.surface=d.client==='ImmoWorld'?'dark':'light';
+  title.prepend(logo);
+ });
+ root.querySelectorAll('.framer-bz1hm8').forEach(frame=>{
+  const visual=frame.querySelector('.framer-i9ru82');
+  if(!visual||visual.hasAttribute('data-hva-project-hero'))return;
+  visual.setAttribute('data-hva-project-hero','');
+  const screenshot=document.createElement('img');
+  screenshot.src=d.hero.path;
+  screenshot.alt=d.hero.alt;
+  screenshot.width=d.hero.width;
+  screenshot.height=d.hero.height;
+  screenshot.decoding='async';
+  visual.replaceChildren(screenshot);
+ });
 
  root.querySelectorAll('p').forEach(p=>{
   const text=p.textContent.trim();
   if(text.startsWith('We redesigned operational workflows and deployed AI systems'))set(p,d.summary);
   if(text==='AI Workflow')set(p,short[i]);
   if(text==='AI Workflow Analysis, AI Workflow Automation')set(p,short[i]);
+  if(text==='System Walkthrough')set(p,'Project interface');
   if(text==='Infrastructure Technology')set(p,d.industry);
   if(text==='Custom CRM software')set(p,short[i]);
   if(text==='Fragmented tools and manual coordination slowed execution as operational complexity increased.')set(p,d.challenge);
@@ -87,10 +117,18 @@ function applyPublishedCaseContent(r=document) {
   const p=paragraph?.cloneNode(false)||document.createElement('p');p.textContent=d.solution;
   narrative.replaceChildren(h,p);
   const list=document.createElement('ul');list.className='framer-text';d.modules.forEach(value=>{const li=document.createElement('li');li.className='framer-text';li.textContent=value;list.append(li);});narrative.append(list);
-  d.images.forEach(im=>{const image=document.createElement('img');image.src=im.path;image.alt=im.alt;image.width=im.width;image.height=im.height;image.loading='lazy';image.style.cssText='width:100%;height:auto;object-fit:contain;border-radius:15px;margin-top:24px';narrative.append(image);});
+  d.images.filter(im=>im.path!==d.hero.path).forEach(im=>{const image=document.createElement('img');image.src=im.path;image.alt=im.alt;image.width=im.width;image.height=im.height;image.loading='lazy';image.style.cssText='width:100%;height:auto;object-fit:contain;border-radius:15px;margin-top:24px';narrative.append(image);});
  }
- const hero=root.querySelector('img[src*="image-694703c6"]');
- if(hero){hero.src=d.hero.path;hero.removeAttribute('srcset');hero.alt=d.hero.alt;hero.style.objectFit='contain';}
+ // Replace the inherited walkthrough still with a screenshot from this project.
+ const walkthrough=d.images.find(image=>image.path!==d.hero.path)||d.hero;
+ root.querySelectorAll('.framer-9q3135 img').forEach(img=>{
+  if(img.getAttribute('src')===walkthrough.path)return;
+  img.removeAttribute('srcset');
+  img.removeAttribute('sizes');
+  img.src=walkthrough.path;
+  img.alt=walkthrough.alt;
+  img.style.objectFit='contain';
+ });
  const counters=root.querySelector('.framer-r5mkys');
  if(counters) {
   const metrics=d.metrics.filter(m=>m.label!=='Published benchmark').slice(0,3);
@@ -99,10 +137,188 @@ function applyPublishedCaseContent(r=document) {
  const review=root.querySelector('.framer-1t1jvzo-container p');
  if(review) {
   set(review,d.quote||d.status);
-  set(root.querySelector('.framer-136ei32 p'),d.quote?d.client:'Project status');
+  set(root.querySelector('.framer-136ei32 p'),d.quote?(d.reviewer||d.client):'Project status');
   set(root.querySelector('.framer-1clal68 p'),d.quote?d.attribution:'');
  }
- root.querySelectorAll('img[alt="Lady\'s photo"]').forEach(img=>{img.src=d.logo?.path||'/assets/images/HVAlogo-header.png';img.alt=d.client;img.removeAttribute('srcset');img.style.objectFit='contain';});
- const stack=root.querySelector('[data-framer-name="Technology Stacks"]');
- if(stack)stack.querySelectorAll('p').forEach((p,n)=>set(p,d.integrations[n]||''));
+ root.querySelectorAll('.framer-gshigw img').forEach(img=>{
+  const src=d.logo?.path||'/assets/images/HVAlogo-header.png';
+  if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+  if(img.hasAttribute('srcset'))img.removeAttribute('srcset');
+  if(img.hasAttribute('sizes'))img.removeAttribute('sizes');
+  if(img.getAttribute('alt')!=='')img.alt='';
+  if(img.style.objectFit!=='contain')img.style.objectFit='contain';
+ });
+ if(d.slug==='tarik-rami-immobilier') {
+  updateTarikTechnologyStack(root);
+ } else {
+  const stack=root.querySelector('[data-framer-name="Technology Stacks"]');
+  if(stack)stack.querySelectorAll('p').forEach((p,n)=>set(p,d.integrations[n]||''));
+ }
+}
+
+function updateTarikTechnologyStack(root) {
+ const technologies=[
+  ['Next.js',techArtwork.nextdotjs],
+  ['Render','<img src="/assets/images/render-mark.svg" width="32" height="32" alt="">'],
+  ['PostgreSQL',techArtwork.postgresql],
+  ['React',techArtwork.react],
+  ['Docker',techArtwork.docker],
+  ['Cloudflare','<img src="/assets/images/cloudflare-mark.svg" width="32" height="32" alt="">']
+ ];
+ root.querySelectorAll('.framer-relgq9 .framer-1vn35ud').forEach(row=>{
+  const tiles=row.querySelectorAll('.framer-W7sX2');
+  tiles.forEach((tile,index)=>{
+   const technology=technologies[index];
+   if(!technology)return;
+   const [name,artwork]=technology;
+   const label=tile.querySelector('.framer-1p9w6qm p');
+   if(label&&label.textContent!==name)label.textContent=name;
+   tile.querySelectorAll('.framer-jn6w58,.framer-15iev4s,.framer-ydhg8v').forEach(icon=>{
+    if(icon.dataset.hvaTechnology===name&&icon.firstElementChild)return;
+    icon.dataset.hvaTechnology=name;
+    icon.setAttribute('aria-hidden','true');
+    icon.style.setProperty('mask','none','important');
+    icon.style.setProperty('-webkit-mask','none','important');
+    icon.style.setProperty('background','transparent','important');
+    icon.style.display='grid';
+    icon.style.placeItems='center';
+    icon.innerHTML=artwork;
+    const mark=icon.firstElementChild;
+    mark.style.width='min(24px, 100%)';
+    mark.style.height='auto';
+    mark.style.aspectRatio='1';
+   });
+  });
+ });
+}
+
+function updateNextCase(root, project) {
+ const url='/cases/'+project.slug+'.html';
+ const title=(project.client||project.title).replace(/&amp;/g,'&');
+ root.querySelectorAll('.framer-1ja2m2o').forEach(section=>{
+  const refresh=()=>{
+   section.querySelectorAll('a.framer-1x173hh').forEach(card=>{
+    if(card.getAttribute('href')!==url)card.setAttribute('href',url);
+    const label=card.querySelector('p.framer-styles-preset-1j3i54');
+    if(label&&label.textContent!==title)label.textContent=title;
+    const image=card.querySelector('img');
+    if(!image)return;
+    if(image.hasAttribute('srcset'))image.removeAttribute('srcset');
+    if(image.hasAttribute('sizes'))image.removeAttribute('sizes');
+    if(image.getAttribute('src')!==project.hero.path)image.setAttribute('src',project.hero.path);
+    if(image.alt!==project.hero.alt)image.alt=project.hero.alt;
+   });
+  };
+  refresh();
+  if(section.hasAttribute('data-hva-next-case'))return;
+  section.setAttribute('data-hva-next-case','');
+  new MutationObserver(refresh).observe(section,{
+   subtree:true,childList:true,characterData:true,attributes:true,
+   attributeFilter:['href','src','srcset','sizes','alt']
+  });
+  section.addEventListener('click',event=>{
+   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   if(!event.target.closest?.('a.framer-1x173hh'))return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   location.assign(url);
+  },true);
+ });
+}
+
+// Reuse the Framer rows and preview panel, including their hover motion.
+function updateRelatedCases(root, projects, section=root.querySelector('section.framer-1cqxolh'), rowSelector='a.framer-1by4a2s') {
+ if(!section)return;
+ const rows=[...section.querySelectorAll(rowSelector)];
+ const projectUrl=project=>'/cases/'+project.slug+'.html';
+ const setText=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value;};
+ rows.forEach((row,index)=>{
+  const project=projects[index];
+  if(!project){row.hidden=true;return;}
+  const url=projectUrl(project);
+  if(row.getAttribute('href')!==url)row.setAttribute('href',url);
+  row.removeAttribute('data-framer-page-link-current');
+  row.querySelectorAll('.framer-12qoxwc p').forEach(title=>setText(title,project.title.replace(/&amp;/g,'&')));
+  row.querySelectorAll('.framer-10rca0z p').forEach(year=>setText(year,String(project.year||'2026')));
+ });
+ const showPreview=()=>{
+  const index=Number(section.dataset.hvaRelatedIndex||0);
+  const project=projects[index]||projects[0];
+  section.querySelectorAll('a.framer-ktw68i').forEach(preview=>{
+   const url=projectUrl(project);
+   if(preview.getAttribute('href')!==url)preview.setAttribute('href',url);
+   preview.removeAttribute('data-framer-page-link-current');
+   const image=preview.querySelector('img');
+   if(image&&image.getAttribute('src')!==project.hero.path){
+    image.removeAttribute('srcset');
+    image.removeAttribute('sizes');
+    image.src=project.hero.path;
+    image.alt=project.hero.alt;
+    image.width=project.hero.width;
+    image.height=project.hero.height;
+   }
+   const logo=preview.querySelector('.framer-ky8gmo');
+   if(logo&&logo.dataset.hvaRelatedLogo!==project.slug){
+    logo.dataset.hvaRelatedLogo=project.slug;
+    const mark=project.logo;
+    logo.dataset.hvaLogoSurface=mark?(project.client==='ImmoWorld'?'dark':'light'):'none';
+    logo.dataset.hvaLogoShape=mark&&mark.width/mark.height<1.5?'square':'wide';
+    logo.style.setProperty('--hva-preview-logo',mark?'url("'+mark.path+'")':'none');
+   }
+   setText(preview.querySelector('.framer-1wucx9u p'),project.summary);
+  });
+ };
+ if(!section.hasAttribute('data-hva-related-ready')){
+  section.setAttribute('data-hva-related-ready','');
+  const select=event=>{
+   const row=event.target.closest?.(rowSelector);
+   if(!row)return;
+   const selected=[...section.querySelectorAll(rowSelector)].indexOf(row);
+   if(selected<0||selected>=projects.length)return;
+   section.dataset.hvaRelatedIndex=String(selected);
+   showPreview();
+  };
+  section.addEventListener('click',event=>{
+   const row=event.target.closest?.('a.framer-lux5qc, a.framer-1by4a2s, .framer-AQmVP');
+   if(!row||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const candidates=[...section.querySelectorAll('.framer-AQmVP')];
+   const liveRows=[...section.querySelectorAll(rowSelector)];
+   const index=liveRows.indexOf(row.closest(rowSelector));
+   const project=projects[index>=0?index:candidates.indexOf(row)];
+   if(!project)return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   location.assign(projectUrl(project));
+  },true);
+  section.addEventListener('pointerover',select);
+  section.addEventListener('focusin',select);
+ }
+ showPreview();
+}
+
+function updateCaseBooking(root) {
+ const booking=root.querySelector('section.framer-1vbaxy8');
+ if(!booking)return;
+ booking.querySelectorAll('.framer-ngodqz').forEach(badge=>badge.remove());
+ const photo=booking.querySelector('.framer-1co5uji-container img');
+ if(photo&&photo.getAttribute('src')!=='/assets/images/hva-case-booking.webp'){
+  photo.removeAttribute('srcset');
+  photo.src='/assets/images/hva-case-booking.webp';
+  photo.alt='';
+ }
+ const copy=[
+  [/^40\+ clients$/i,'Project discovery'],
+  [/^4\.9\s*\/\s*5$/,''],
+  [/^1\.5k reviews on Clutch$/i,'Software, integrations and automation'],
+  [/^OUR PRINCIPLES$/i,'PLAN YOUR PROJECT'],
+  [/^We.ll review your workflows/i,'Tell us about the workflow you want to improve. We’ll help you decide what to build and where to start.'],
+  [/^No preparation needed/i,'Bring a challenge or an idea. We’ll talk through what your team needs, what’s feasible, and the next step.'],
+  [/^We design AI systems that improve real work/i,'We build software around the way your team works.']
+ ];
+ booking.querySelectorAll('p,h2,h3').forEach(node=>{
+  const text=node.textContent.replace(/\s+/g,' ').trim();
+  const replacement=copy.find(([pattern])=>pattern.test(text));
+  if(replacement&&node.textContent!==replacement[1])node.textContent=replacement[1];
+  if(node.textContent==='We build software around the way your team works.')node.classList.add('hva-booking-photo-caption');
+ });
 }

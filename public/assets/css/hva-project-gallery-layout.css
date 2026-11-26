@@ -65,3 +65,20 @@
  .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__description{bottom:96px;font-size:13px}
  .hva-project-island .infinite-menu__info[data-layout] .infinite-menu__title{max-width:calc(100% - 42px);font-size:21px}
 }
+
+/* Treat the active client's logo and title as one aligned identity. */
+.hva-project-island .infinite-menu__title{display:flex;align-items:center;gap:14px;text-wrap:pretty}
+.hva-project-island .infinite-menu__client-name{min-width:0;overflow-wrap:normal}
+.hva-project-island .infinite-menu__client-logo{display:block;flex:0 0 auto;width:96px;height:44px;object-fit:contain;padding:7px 9px;border-radius:9px;background:#fff;box-sizing:border-box;box-shadow:0 0 0 1px #ffffff12}
+.hva-project-island .infinite-menu__client-logo[data-surface="dark"]{background:#102333}
+.hva-project-island .infinite-menu__client-logo[data-shape="square"]{width:52px;height:52px;padding:5px}
+@media(max-width:899px){
+ .hva-project-island .infinite-menu__title{gap:12px}
+ .hva-project-island .infinite-menu__client-logo{width:76px;height:38px;padding:6px 8px}
+ .hva-project-island .infinite-menu__client-logo[data-shape="square"]{width:44px;height:44px}
+}
+@media(max-width:600px){
+ .hva-project-island .infinite-menu__title{gap:10px}
+ .hva-project-island .infinite-menu__client-logo{width:68px;height:36px;padding:5px 7px}
+ .hva-project-island .infinite-menu__client-logo[data-shape="square"]{width:40px;height:40px}
+}

@@ -883,7 +883,19 @@ const InfiniteMenu = ({
           <div className="infinite-menu__custom">{renderInfo(current, active % items.length, moving)}</div>
         ) : (
           <div className="infinite-menu__info" data-moving={moving} data-layout={layout}>
-            {current.title && <h2 className="infinite-menu__title">{current.title}</h2>}
+            {current.title && <h2 className="infinite-menu__title">
+              {current.logo && <img
+                className="infinite-menu__client-logo"
+                src={current.logo}
+                alt=""
+                width={current.logoShape === 'square' ? 52 : 96}
+                height={current.logoShape === 'square' ? 52 : 44}
+                decoding="async"
+                data-surface={current.logoSurface || 'light'}
+                data-shape={current.logoShape || 'wide'}
+              />}
+              <span className="infinite-menu__client-name">{current.title}</span>
+            </h2>}
             {current.description && <p className="infinite-menu__description">{current.description}</p>}
             {hasAction &&
               (current.link ? (
