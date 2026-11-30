@@ -893,3 +893,18 @@ html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-1cs54wo-container img {
  html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-i9ru82 { display:none !important; }
  html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-ofljeu { visibility:visible !important; }
 }
+
+/* Homepage project stack: keep the original Framer sizes and motion. */
+.framer-zGmsc .framer-7a0doq [data-framer-background-image-wrapper] {
+  overflow: hidden;
+  box-shadow: 0 2px 7px #050d1a99;
+}
+.framer-zGmsc.hover .framer-7a0doq :is(.framer-8oqhol,.framer-5ywzkd,.framer-cnx7wr) p {
+  color: #dbe7f6 !important;
+  --framer-text-color: #dbe7f6 !important;
+}
+
+/* Execution Flow — the Audit step focuses on analysis and its report. */
+.framer-4z20rj-container > .framer-jYGnD .framer-1yup5ae {
+  display: none !important;
+}
