@@ -11,6 +11,19 @@
 5. Render the answer and useful follow-up questions in the initial HTML, with headings, evidence links, author or reviewer and limitation text where applicable. Derive JSON-LD from the same data rendered on-page. Use Organization and WebSite for the entity, Article for appropriate editorial pages, and BreadcrumbList where breadcrumbs reflect the hierarchy. Keep visible FAQs useful independently of rich-result eligibility. Emit FAQ markup only where the same answers are visible and the markup serves a reviewed purpose.
 6. Test Studio and the frontend independently and prepare any schema or query changes behind the agreed content contract. Provide dry-run tooling for an approved backfill with document IDs, proposed field diffs and rollback instructions. Coordinate the actual export, staging review, approvals and publishing with [editorial and Sanity operations](../outside-code/ops-01-editorial-and-sanity.md).
 
+## Answer and schema fixtures
+
+Use the [KV service-discovery guidance](../../content-and-ai-discovery.md#start-with-the-buyers-question) and approved question IDs from AEO-01. Compare `304f39c:src/components/PageOptimizationAnswer.tsx`, `src/sanity/queries/site.ts`, `src/sanity/queries/insights.ts`, and `studio/schemaTypes/documents/pageOptimization.ts` before adding fields. Keep route identity and answer state aligned across page optimization documents, the case or editorial content, and the locale manifest.
+
+| Fixture | Expected public output |
+| --- | --- |
+| AI Agents service | An opening answer that states the scoped workflow and the human handoff. Link the multilingual WhatsApp example with its reconstruction label. Add follow-up questions only when the page has reviewed answers. |
+| CRM / Real Estate service | Describe inquiry, ownership, visit follow-up and ongoing support in plain language. Link ImmoWorld or Tarik Rami for the workflow their approved proof actually supports. |
+| ImmoWorld and healthcare case details | ImmoWorld's approved measurement basis appears beside the relevant claim. The healthcare concept's synthetic-data label remains visible on the listing and detail. Metadata and any JSON-LD reflect those limits. |
+| Localized editorial page | Page, listing, SEO fields, visible byline, referenced author, sources and sitemap use the same approved locale and publication state. A missing or withdrawn translation leaves no alternate or feed entry. |
+
+Assert one visible primary answer in raw HTML, crawlable source links and agreement with the rendered DOM after hydration. Parse JSON-LD and verify canonical and entity ID parity. Use the Rich Results Test for supported types and a generic schema validator for the others. Google retired FAQ rich results in 2026. Prioritize accessible visible FAQs and evaluate any FAQ schema for a supported consumer. Credit the real author or the organization responsible for the work. Explain substantive AI assistance in the published piece where a reader would reasonably expect it. [Google Search documentation updates](https://developers.google.com/search/updates) · [Accurate authorship in the Sanity guide](../../sanity-publishing.md#publishing-workflow)
+
 ## Exit checks
 
 - The approved cases and Insights scope use the same locale and content state across the page, listings, metadata, alternates and sitemap. Missing variants never expose cross-language body text as an equivalent.
