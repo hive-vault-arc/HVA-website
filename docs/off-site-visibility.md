@@ -18,7 +18,7 @@ KV recorded an IKSATECH LinkedIn result for the branded query in May, with Hive 
 ## H.V.A identity reconciliation
 
 - **Email and LinkedIn.** The export homepage links to the company email and the Hive Vault Arc LinkedIn company page. Use those URLs as the first records to reconcile with `main:src/lib/seo.ts` and the public identity. GitHub, Instagram, Facebook, X, and TikTok also appear in the main social list. Confirm which official accounts should feed the new footer and `sameAs`.
-- **Phone.** The export homepage and Contact show `+212 610 014 949`. The [legal page generator](../scripts/render_launch_pages.cjs) also includes `+212 610 012 727`. Local `main` declares `+212 670 431 249` for phone and WhatsApp. These are source values. Have H.V.A confirm each number's public role before wiring identity, telephone actions, forms, schema, profiles or signatures.
+- **Phone.** The export homepage and Contact show `+212 610 014 949`. The [legal page generator](../scripts/render_launch_pages.cjs) and the [company fact registry](https://github.com/hive-vault-arc/HVA-website/blob/304f39c/src/lib/entity-facts.ts) also include `+212 610 012 727`. Confirm each number's public role before wiring identity, telephone actions, forms, schema, profiles or signatures.
 - **Booking.** The branch plans name CalBook.ai as H.V.A's booking provider. Use the approved H.V.A booking URL when it is supplied and the flow is verified. The contact email remains usable as a documented path. [Booking decision](../plans/SPRINTS.md#contact-switch-alignment-and-future-booking-integration-31-october-2026)
 
 ## Google Business Profile

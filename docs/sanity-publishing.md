@@ -1,6 +1,6 @@
 # Sanity publishing
 
-KV records the integration for website insights on July 2, 2026. The local `main` tree has a Studio handover guide, frontend queries, localized content, and revalidation code. The `khalid-seo` export currently builds case studies from `content/case-studies.json`, including some Sanity-hosted media URLs. The branch task is to reconcile the existing Studio models and `main` queries with the four-language route inventory and the new templates. [Branch checklist](../khalid-seo-checklist.md)
+KV records the integration for website insights on July 2, 2026. Company `origin/main` at `304f39c` contains Studio, frontend queries, localized content and revalidation code. The `khalid-seo` export currently builds case studies from `content/case-studies.json`, including some Sanity-hosted media URLs. Reconcile the existing Studio models and queries with the four-language route inventory and the new templates. [Sanity and answer implementation sprint](sprints/aeo-02-answers-schema-and-sanity.md)
 
 ## What Sanity can manage
 
@@ -24,12 +24,12 @@ Define which route types the CMS owns before changing schemas. The vault propose
 
 ## H.V.A integration map
 
-| Area | Current export | Local main reference |
+| Area | Current export | Company main reference |
 | --- | --- | --- |
 | Case studies | [Case JSON](../content/case-studies.json) supplies slug, summary, status, challenge, solution, metrics, media and any approved testimonial to the [case renderer](../scripts/render_case_studies.cjs). | `src/lib/proof.ts` and the `caseStudy` projections in `src/sanity/queries/insights.ts`. Compare each of the five branch records by identity, locale and slug before choosing the authoritative content. |
 | Insights | [Launch page renderer](../scripts/render_launch_pages.cjs) builds static English and French blog copy. | `src/lib/blog.ts`, `src/lib/insights.ts`, `src/lib/perspectives.ts`, and `src/sanity/queries/insights.ts` for posts, news, research reports and perspectives. Verify that listing and detail queries agree on publish and translation state. |
 | Capabilities and people | Home and About provide current export copy. Dedicated CMS routes need a scope decision. | `src/sanity/queries/capabilities.ts`, `src/sanity/queries/people.ts`, `src/lib/capabilities.ts` and `src/lib/employee-profiles.ts`. Review localized field and slug coverage before templates depend on them. |
-| SEO and locale | [Export metadata script](../scripts/configure_site_metadata.cjs) emits page metadata and XML from files. | `src/lib/seo.ts` normalizes metadata, `src/i18n/route-manifest.ts` maps paths, and `src/app/sitemap.ts` generates localized entries. Local `main` supports English and French. Add Spanish and Arabic to the content and route contract when those variants are approved. |
+| SEO and locale | [Export metadata script](../scripts/configure_site_metadata.cjs) emits page metadata and XML from files. | `src/lib/seo.ts` normalizes metadata, `src/i18n/route-manifest.ts` maps paths, and `src/app/sitemap.ts` generates localized entries. Company `main` has all four locale contracts. Reconcile their route and publication state with the candidate. |
 
 For a case-study integration check, test one measured deployment such as ImmoWorld and one demonstration such as the healthcare concept. Compare their listing card, detail lead, metric labels, alt text, structured data and sitemap entry. Check that an untranslated draft leaves the expected fallback and stays outside sitemap and alternates. Reuse the existing Studio preview and revalidation flow as the reference when scoping a port.
 

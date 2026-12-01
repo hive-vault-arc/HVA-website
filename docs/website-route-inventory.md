@@ -1,12 +1,12 @@
 # H.V.A website route inventory
 
-Use this inventory to apply the [technical SEO guide](technical-seo.md) to `khalid-seo`. The export snapshot is from `a63207f` on December 1, 2026. The comparison paths come from local `main` at `4a48ddc`. Confirm the public URL and indexing evidence before approving a production redirect or canonical change.
+Use this inventory with [SEO-01](sprints/seo-01-routing-and-indexing.md). The export snapshot is from `a63207f` on December 1, 2026. The established branch comparison is company `origin/main` at `304f39c`. Confirm the public URL and indexing evidence before approving a production redirect or canonical change.
 
 ## Current export and main counterparts
 
 The [export sitemap](../public/sitemap.xml) has 14 English entries and nine French entries. The [Next rewrite](../next.config.js) sends `/fr`, `/fr.html` and every `/fr/*` request to the [French noindex page](../app/french-coming-soon/page.js). All French export entries below have this served state. The sitemap has zero Spanish or Arabic routes.
 
-| Page | English canonical in the export | French export URL served as placeholder | Local main EN / FR counterparts |
+| Page | English canonical in the export | French export URL served as placeholder | Company main EN / FR counterparts |
 | --- | --- | --- | --- |
 | Home | `/` | `/fr` | `/` and `/fr` |
 | About | `/about-us` | `/fr/about-us` | `/aboutus` and `/fr/qui-sommes-nous` |
@@ -20,6 +20,8 @@ The [export sitemap](../public/sitemap.xml) has 14 English entries and nine Fren
 | Five case details | `/cases/<slug>` | French case detail pages are absent from the export | `/case-studies/<slug>` and `/fr/etudes-de-cas/<slug>` route patterns. Verify the published documents and their slugs individually. |
 
 In this export, `/index.html` and other static `.html` links can expose the same content as their clean paths. `/case-studies`, `/case-studies/<slug>`, `/privacy-policy` and `/mentions-legales` are rewrites to exported files. Include both the aliases and any links that still point to `.html` when building the redirect map. Current canonical tags name the clean export path, including `/cases`, `/contacts`, `/policy` and `/legal`.
+
+Company `main` already defines Spanish and Arabic counterparts. Include `/es`, `/ar`, `/es/quienes-somos`, `/ar/من-نحن`, `/es/contacto`, `/ar/تواصل-معنا`, `/es/casos-de-estudio` and `/ar/دراسات-الحالة` in the migration review. Check the Spanish and Arabic detail slugs against their own published Sanity records. [Company routing at 304f39c](https://github.com/hive-vault-arc/HVA-website/blob/304f39c/src/i18n/routing.ts)
 
 ## Five case-study records
 
@@ -35,8 +37,8 @@ The canonical export URL is `/cases/<slug>`. The [JSON source](../content/case-s
 
 ## Pages that need a migration decision
 
-- **ARC and capabilities.** The export has home and About content. Local `main` has `/arc`, `/capabilities`, capability details, and `/industries`. Decide how to carry these URLs forward and where the approved AI Agents, CRM & Operational Systems, Custom Software, Real Estate & Construction and Pricing Approach scope will live.
-- **Editorial.** The export generates a static `/blog` page. Local `main` has `/insights`, individual blog posts, news, perspectives and research reports. Map established articles to corresponding approved content and keep the distinction between a blog index and the broader Insights hub.
+- **ARC and capabilities.** The export has home and About content. Company `main` has `/arc`, `/capabilities`, capability details and `/industries`. Decide how to carry these URLs forward and where the approved AI Agents, CRM & Operational Systems, Custom Software, Real Estate & Construction and Pricing Approach scope will live.
+- **Editorial.** The export generates a static `/blog` page. Company `main` has `/insights`, individual blog posts, news, perspectives and research reports. Map established articles to corresponding approved content and keep the distinction between a blog index and the broader Insights hub.
 - **Local services.** Review `/ai-agents-tangier`, `/ai-agents-morocco`, `/it-consulting-tangier`, `/custom-software-morocco` and `/digital-services-tangier` against `main`. Its French counterparts are `/fr/agents-ia-tanger`, `/fr/agents-ia-maroc`, `/fr/conseil-informatique-tanger`, `/fr/logiciels-sur-mesure-maroc` and `/fr/services-digitaux-tanger`. KV also records `/services-digitaux-tanger` and `/whoweare/abouthva` as historical lookups. Verify their current status before recording a mapping.
 - **Other legacy URLs.** Compare the main manifest, existing inbound links and [the KV indexing record](audit-and-measurement.md#search-console-history). Include portfolio and founder pages where the evidence shows a live or indexed URL. Select an equivalent destination for each moved page and record the decision for retired URLs.
 
