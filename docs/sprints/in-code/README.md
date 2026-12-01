@@ -18,6 +18,8 @@ Use company `origin/main` at `304f39c` for reusable code and September inventori
 | Direct buyer answers with supported claims | AEO-02 service and Sanity fixtures, then GEO-02 first-party evidence checks |
 | Verified company identity and public-trust signals | GEO-01 public parity and crawler checks, with the identity approvals in the outside-code folder |
 
+Each sprint contains numbered task checklists, candidate checks, exit criteria, and a **Web research and sources** table. Its **Local sources and original sprint** section points to the exact KV notes, companion files in this branch and the original September spec at `304f39c`. Use the web lookup rows to record the source, date, finding and implementation decision as the sprint runs.
+
 Attach the SHA, environment, route or locale, expected output, actual output and evidence to each sprint handoff. Keep candidate implementation evidence distinct from live indexing, analytics and citation observations. Follow the [existing release hold](../../../plans/SPRINTS.md#release-constraint).
 
 [See the sprint order and handoffs](../README.md#sprint-order).
