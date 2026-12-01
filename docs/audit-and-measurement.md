@@ -41,6 +41,10 @@ The May route audit also recorded `/whoarewe/portfolio` and `/blog`. Keep the or
 
 This snapshot describes local code and committed artifacts. Use the [technical checks](technical-seo.md#verification-and-release) to collect evidence for a new build or deployment.
 
+## Local export check
+
+On December 1, `npm run check:export` failed in the Windows worktree because `hva-contact-ea20c793c9da925baf2e.js` was checked out as CRLF. The Git-stored LF bytes match the filename fingerprint. A read-only diagnostic using those bytes for that file passed the export script for all 23 pages and 100 generated asset references. The check evaluates generated files. Use GET checks to establish the served locale, body and index state, particularly for French. [H.V.A release checks](technical-seo.md#hva-release-checks)
+
 ## Open work from KV
 
 | Area | Work to reconcile or verify |

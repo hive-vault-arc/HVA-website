@@ -15,6 +15,12 @@ Use the [company identity and positioning](online-presence-strategy.md#positioni
 
 KV recorded an IKSATECH LinkedIn result for the branded query in May, with Hive Vault Arc appearing in LinkedIn's Similar Pages block. Treat the role of that block as an audit hypothesis. Check current branded results, strengthen official company and founder surfaces, and monitor what changes. If the source text is later removed and the search result stays stale, evaluate Google's refresh process. [Google Refresh Outdated Content](https://support.google.com/webmasters/answer/7041154)
 
+## H.V.A identity reconciliation
+
+- **Email and LinkedIn.** The export homepage links to the company email and the Hive Vault Arc LinkedIn company page. Use those URLs as the first records to reconcile with `main:src/lib/seo.ts` and the public identity. GitHub, Instagram, Facebook, X, and TikTok also appear in the main social list. Confirm which official accounts should feed the new footer and `sameAs`.
+- **Phone.** The export homepage and Contact show `+212 610 014 949`. The [legal page generator](../scripts/render_launch_pages.cjs) also includes `+212 610 012 727`. Local `main` declares `+212 670 431 249` for phone and WhatsApp. These are source values. Have H.V.A confirm each number's public role before wiring identity, telephone actions, forms, schema, profiles or signatures.
+- **Booking.** The branch plans name CalBook.ai as H.V.A's booking provider. Use the approved H.V.A booking URL when it is supplied and the flow is verified. The contact email remains usable as a documented path. [Booking decision](../plans/SPRINTS.md#contact-switch-alignment-and-future-booking-integration-31-october-2026)
+
 ## Google Business Profile
 
 Confirm whether H.V.A meets Google's in-person business eligibility before claiming or changing a profile. Use accurate categories, services, hours, phone, website, a reviewed tracking link, a real contact or booking URL, and service areas that meet the platform's rules. Use Tangier and Morocco information only where it reflects operations. Keep remote delivery claims on the website consistent with the actual service. Assign an owner and backup. [Google eligibility and ownership](https://support.google.com/business/answer/13763036) · [Google business representation guidelines](https://support.google.com/business/answer/3038177)

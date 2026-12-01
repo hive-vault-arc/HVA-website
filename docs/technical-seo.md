@@ -16,6 +16,13 @@ Use one inventory for navigation, metadata, aliases, sitemap entries, and CMS ro
 3. Generate `sitemap.xml` from the approved inventory of canonical, indexable `200` URLs. Omit aliases, preview hosts, placeholders, unpublished translations, and error pages. Point production `robots.txt` to the canonical sitemap and keep CSS, JS, and images needed for rendering accessible. Use deployment protection for private previews. For public URLs that need `noindex`, ensure the crawler can read it. A crawl block can prevent Google from seeing a removal directive. [Google noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
 4. Apply changes to the routing and export generation sources. On `khalid-seo`, [Next config](../next.config.js) maps the export and its aliases, [metadata generation](../scripts/configure_site_metadata.cjs) writes canonical and alternate links plus sitemap/robots files, and [export preparation](../scripts/prepare_export.cjs) runs the transformation and verification sequence. The local `main` tree has an indexable route manifest and localized sitemap in `src/i18n/route-manifest.ts` and `src/app/sitemap.ts`.
 
+## H.V.A release checks
+
+- **French placeholder.** The metadata generator adds French alternates when it finds French files. Next serves the same `noindex` placeholder for those URLs, including `/fr/about-us` and `/fr/blog`. Use served route state to decide inclusion, and check the [nine affected routes](website-route-inventory.md#current-export-and-main-counterparts) from the built output.
+- **Public aliases.** The same content is reachable through export paths and aliases such as `/cases` and `/case-studies`. Agree on one preferred production path for each approved page and locale, then align permanent redirects, internal links, canonical, alternates and the sitemap. Use the route inventory to preserve old paths that have Search Console or inbound-link evidence.
+- **Build coverage.** `check:export` compares the export files' canonical set with the generated sitemap. `check:routes` checks response status and content type via HEAD. Use HTTP GET and inspect the final HTML to establish that a listed URL serves the intended page and locale with the expected indexing signals. Test one localized case detail separately because the export currently lacks French case-detail files.
+- **Windows checkouts.** A local verification run found that CRLF conversion changed the bytes of a fingerprinted contact helper. Run release checks on a byte-preserving build or generated checkout, and record the failure separately from route behavior. [Diagnostic evidence](audit-and-measurement.md#local-export-check)
+
 ## Verification and release
 
 | Check | Evidence to record |

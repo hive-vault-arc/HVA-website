@@ -22,6 +22,17 @@ Define which route types the CMS owns before changing schemas. The vault propose
 - Review query projections against actual template fields. Link valid published items only. Test the draft, pending-translation, published, missing, and withdrawn cases. Verify visible content and metadata against the same stable ID and localized slug.
 - Check the existing `main` references in `docs/sanity-studio-cofounder-guide.md`, `src/sanity/lib/fetch.ts`, `src/sanity/queries/`, `src/lib/sanity-content.ts` and `src/app/api/revalidate/sanity/route.ts`. The handover guide locates Studio source separately from the public frontend. Confirm the current Studio source location and access before changing schema or deployment.
 
+## H.V.A integration map
+
+| Area | Current export | Local main reference |
+| --- | --- | --- |
+| Case studies | [Case JSON](../content/case-studies.json) supplies slug, summary, status, challenge, solution, metrics, media and any approved testimonial to the [case renderer](../scripts/render_case_studies.cjs). | `src/lib/proof.ts` and the `caseStudy` projections in `src/sanity/queries/insights.ts`. Compare each of the five branch records by identity, locale and slug before choosing the authoritative content. |
+| Insights | [Launch page renderer](../scripts/render_launch_pages.cjs) builds static English and French blog copy. | `src/lib/blog.ts`, `src/lib/insights.ts`, `src/lib/perspectives.ts`, and `src/sanity/queries/insights.ts` for posts, news, research reports and perspectives. Verify that listing and detail queries agree on publish and translation state. |
+| Capabilities and people | Home and About provide current export copy. Dedicated CMS routes need a scope decision. | `src/sanity/queries/capabilities.ts`, `src/sanity/queries/people.ts`, `src/lib/capabilities.ts` and `src/lib/employee-profiles.ts`. Review localized field and slug coverage before templates depend on them. |
+| SEO and locale | [Export metadata script](../scripts/configure_site_metadata.cjs) emits page metadata and XML from files. | `src/lib/seo.ts` normalizes metadata, `src/i18n/route-manifest.ts` maps paths, and `src/app/sitemap.ts` generates localized entries. Local `main` supports English and French. Add Spanish and Arabic to the content and route contract when those variants are approved. |
+
+For a case-study integration check, test one measured deployment such as ImmoWorld and one demonstration such as the healthcare concept. Compare their listing card, detail lead, metric labels, alt text, structured data and sitemap entry. Check that an untranslated draft leaves the expected fallback and stays outside sitemap and alternates. Reuse the existing Studio preview and revalidation flow as the reference when scoping a port.
+
 ## Publishing workflow
 
 1. Draft against a real buyer question and use approved company facts. Record evidence, the calculation, attribution, and publication permission for each proof item. Mark sample data or concept work in the draft itself.

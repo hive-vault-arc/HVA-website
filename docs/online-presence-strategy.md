@@ -30,6 +30,8 @@ Real Estate is the strongest proof and sales track. Healthcare is a discovery tr
 
 Keep Contact reachable from the primary navigation, service pages, and proof. The table defines editorial scope. Determine each actual URL and its published language variants from the [technical route inventory](technical-seo.md#route-inventory-and-locales).
 
+On the export branch, Home, About, Contact, Case Studies and the static Insights copy are available as page shells. For the new release, decide how to handle ARC, capability and industry pages, the dedicated service pages, and Pricing Approach. Confirm those decisions against the [export and main route inventory](website-route-inventory.md#pages-that-need-a-migration-decision). Use ImmoWorld and Tarik Rami Immobilier as the first project references for Real Estate pages. Use the healthcare and multilingual WhatsApp examples only with their current demonstration labels.
+
 ## Public proof
 
 The approved first set was a pricing-approach PDF, a Real Estate CRM case study, a WhatsApp AI agent case study, demo videos, architecture diagrams, GitHub assets, and approved client testimonials. Publish a useful HTML case study for each claim set and link to the permitted PDF, video, or diagram as supporting material.

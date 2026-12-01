@@ -15,6 +15,21 @@ Write for the person choosing a technology partner. An agency owner might ask wh
 
 Use genuinely distinct search intents. The vault tracks AI agents, IT consulting, custom software, CRM operations, and local digital-service queries around Tangier and Morocco. Reuse the language buyers use where it reads naturally in titles, headings, links and image descriptions. A localized page should address the actual market and question. Add real buyer FAQs, comparison criteria, examples and limitations where they help someone decide. The June working notes suggested five to ten FAQs, which is an editorial idea. [Google Search Essentials](https://developers.google.com/search/docs/essentials) · [Google helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 
+## H.V.A page briefs
+
+These are editorial briefs for the branch. The [route inventory](website-route-inventory.md) records which pages already exist and where a route decision is needed.
+
+| Page | First question to answer | Evidence or constraint |
+| --- | --- | --- |
+| Home and About | What does Hive Vault Arc do, and how does it stay involved after launch? | Put the Tangier-based technology transformation positioning and ARC delivery sequence in visible HTML. The export's home title is currently “Custom Software & Apps.” Check how the reusable hero and nav expose headings after rendering. |
+| AI Agents | Which decisions does the agent handle, and when does a person take over? | Explain WhatsApp intake, qualification and human handoff using the multilingual workflow reconstruction. Label the healthcare receptionist as a synthetic-data concept when referenced. |
+| CRM & Operational Systems | What happens between an inquiry, a viewing, and the next follow-up? | Use ImmoWorld CRM and Tarik Rami Immobilier for lead ownership, visits, follow-up and reporting. Keep tool screenshots and claims within the approved project scope. |
+| Custom Software | What does H.V.A deliver when an existing tool cannot cover the workflow? | Use the delivered Premium Advice & Training × KeepZen academy for scoped delivery. Leave operational outcomes pending client confirmation. |
+| Real Estate & Construction | How does the team keep projects, properties, leads and visits in view? | Use ImmoWorld and Tarik Rami for real-estate proof. Qualify any construction-specific claims against evidence before publishing. |
+| Pricing Approach | How do discovery, implementation and maintenance shape the fee? | Explain the commercial process. Obtain approval for any published range, currency terms, response time or service commitment. |
+| Case Studies and Insights | What can I verify about the work, and what guidance can I apply? | Link the five actual case records from `/cases`. Verify the rendered listing count against the JSON. Connect the static `/blog` copy to approved Sanity articles or the chosen Insights index after mapping old routes. |
+| Contact | How do I reach H.V.A, and what happens when I click? | The export opens an email draft addressed to the company. Describe that behavior. Add booking copy and metadata when the approved CalBook.ai URL is available. |
+
 ## Make proof usable and accurate
 
 Publish original insights, research, and case studies in crawlable HTML. A case study should explain the problem, workflow before and after, what H.V.A delivered, the status of the project, and the basis for any measured outcome. Link approved PDFs, sanitized screenshots, diagrams and demos as supporting material. Label reconstruction, synthetic data, prototype, and client-reported results at the point where readers encounter them. Follow the [public-proof approval rules](online-presence-strategy.md#public-proof) before writing new quantitative claims or publishing client material.
