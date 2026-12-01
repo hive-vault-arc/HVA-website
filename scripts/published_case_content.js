@@ -11,13 +11,53 @@ document.addEventListener('click', event => {
 },true);
 
 // Update the existing Framer cards and detail containers. No sections or cards are added.
+function updateCaseStackList(stack, project, headingSelector) {
+ if(!stack)return;
+ const french=document.documentElement.lang.startsWith('fr');
+ const heading=stack.querySelector(headingSelector);
+ const technologies=project.technologyStack || project.integrations;
+ const label=project.technologyStack ? (french?'Technologies':'Technology stack') : (french?'Intégrations et fonctionnalités':'Integrations and capabilities');
+ if(heading&&heading.textContent!==label)heading.textContent=label;
+ let list=stack.querySelector('.hva-case-stack-list');
+ if(list?.dataset.caseSlug===project.slug)return;
+ if(!list){
+  list=document.createElement('ul');
+  list.className='hva-case-stack-list';
+  stack.append(list);
+ }
+ list.dataset.caseSlug=project.slug;
+ list.replaceChildren(...technologies.map(name=>{
+  const item=document.createElement('li');
+  item.textContent=name;
+  return item;
+ }));
+}
+
+function updateIndexCaseLogo(frame, project) {
+ const image=frame.querySelector('.framer-1gv6zok-container [style*="background-image"]');
+ const existing=frame.querySelector('.hva-index-case-logo');
+ if(!project?.logo||!image){existing?.remove();return;}
+ if(existing?.dataset.caseSlug===project.slug&&existing.parentElement===image)return;
+ const mark=existing||document.createElement('img');
+ mark.className='hva-index-case-logo';
+ mark.dataset.caseSlug=project.slug;
+ mark.dataset.surface=project.logoSurface||'light';
+ mark.src=project.logo.path;
+ mark.alt=project.client||project.title;
+ mark.width=project.logo.width;
+ mark.height=project.logo.height;
+ mark.loading='lazy';
+ if(mark.parentElement!==image)image.append(mark);
+}
+
 function applyPublishedCaseContent(r=document) {
  if((location.pathname==='/'||location.pathname==='/index.html')&&r!==document&&!r.closest?.('section.framer-oaxwmf')&&!r.querySelector?.('section.framer-oaxwmf'))return;
  const cases=PUBLISHED_CASES;
+ const isIndex=/^\/(?:fr\/)?cases(?:\.html)?\/?$/.test(location.pathname);
  const detailIndex=cases.findIndex(project=>location.pathname.includes('/cases/'+project.slug));
  const set=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value;};
  const root=document.querySelector('main')||document;
- root.querySelectorAll('a[href]').forEach(a=>{
+ root.querySelectorAll('a[href*="/cases/"]').forEach(a=>{
   if(detailIndex>=0&&a.closest('section.framer-1cqxolh'))return;
   const href=a.getAttribute('href')||'';
   const i=cases.findIndex(c=>href.includes('/cases/'+c.slug));
@@ -26,18 +66,18 @@ function applyPublishedCaseContent(r=document) {
   a.querySelectorAll('h1,h2,h3,h4,h5,h6,p').forEach(p=>{const text=p.textContent.trim();if(text===c.title||text===c.client)set(p,c.client||c.title);});
   // Existing wide collection cards retain their layout, typography, animation and controls.
   if(a.classList.contains('framer-jvQnz')) {
+   if(isIndex&&a.closest('.framer-a6r03p'))updateCaseStackList(a.querySelector('.framer-dmhs9q'),c,'.framer-15u4nq7 p');
    set(a.querySelector('h3'),c.client||c.title);
    set(a.querySelector('.framer-vudz8x p'),c.summary);
    set(a.querySelector('.framer-1okfat0 p'),c.industry);
    const existing=a.querySelector('.framer-1xycpc-container p');set(existing,c.status);
-   a.querySelectorAll('p').forEach(p=>{if(/^(Cogni|Logix|MindX|Pulse|Synth|NovaA)$/.test(p.textContent.trim())) {const n=['Cogni','Logix','MindX','Pulse','Synth','NovaA'].indexOf(p.textContent.trim());set(p,c.integrations[n]||'');}});
   }
  });
- if(/^\/(?:fr\/)?cases(?:\.html)?\/?$/.test(location.pathname)) {
-  document.querySelectorAll('.framer-11fiuoo .framer-uisoM').forEach((frame,n)=>{
-   const layer=frame.querySelector('.framer-1ogzk7i'),item=cases[n];
-   if(layer&&item&&!layer.hasAttribute('data-hva-case-visual')){layer.setAttribute('data-hva-case-visual','');layer.style.background='#091321 url("'+item.hero.path+'") center / contain no-repeat';}
-  });
+ if(isIndex) {
+  for(const frame of document.querySelectorAll('.framer-11fiuoo .framer-uisoM')){
+   const slug=frame.closest('[data-hva-case-image-slug]')?.dataset.hvaCaseImageSlug;
+   updateIndexCaseLogo(frame,cases.find(project=>project.slug===slug));
+  }
   document.querySelectorAll('h1,h2,p').forEach(p=>{
    const text=p.textContent.trim();
    if(/^(?:case studies|études de cas)\s*\(\d+\)$/i.test(text)){const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())n.nodeValue=n.nodeValue.replace(/\d+/g,String(cases.length));}
@@ -187,23 +227,24 @@ function applyPublishedCaseContent(r=document) {
   if(img.getAttribute('alt')!=='')img.alt='';
   if(img.style.objectFit!=='contain')img.style.objectFit='contain';
  });
- if(d.slug==='tarik-rami-immobilier') {
+ if(d.slug==='top-tier-crm-transformation-program-real-estate-operations') {
+  applyImmoworldStack();
+ } else if(d.slug==='tarik-rami-immobilier') {
   updateTarikTechnologyStack(root);
  } else {
-  const stack=root.querySelector('[data-framer-name="Technology Stacks"]');
-  if(stack)stack.querySelectorAll('p').forEach((p,n)=>set(p,d.integrations[n]||''));
+  for(const stack of root.querySelectorAll('.framer-relgq9')){
+   updateCaseStackList(stack,d,'.framer-16f49ua p');
+  }
  }
 }
 
 function updateTarikTechnologyStack(root) {
- const technologies=[
-  ['Next.js',techArtwork.nextdotjs],
-  ['Render','<img src="/assets/images/render-mark.svg" width="32" height="32" alt="">'],
-  ['PostgreSQL',techArtwork.postgresql],
-  ['React',techArtwork.react],
-  ['Docker',techArtwork.docker],
-  ['Cloudflare','<img src="/assets/images/cloudflare-mark.svg" width="32" height="32" alt="">']
- ];
+ const artworkByName={
+  'Next.js':techArtwork.nextdotjs, Render:'<img src="/assets/images/render-mark.svg" width="32" height="32" alt="">',
+  PostgreSQL:techArtwork.postgresql, React:techArtwork.react, Docker:techArtwork.docker,
+  Cloudflare:'<img src="/assets/images/cloudflare-mark.svg" width="32" height="32" alt="">'
+ };
+ const technologies=PUBLISHED_CASES.find(project=>project.slug==='tarik-rami-immobilier').technologyStack.map(name=>[name,artworkByName[name]]);
  root.querySelectorAll('.framer-relgq9 .framer-1vn35ud').forEach(row=>{
   const tiles=row.querySelectorAll('.framer-W7sX2');
   tiles.forEach((tile,index)=>{

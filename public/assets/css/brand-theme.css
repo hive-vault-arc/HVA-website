@@ -32,13 +32,14 @@ a.framer-93PRb {
   min-width: 89px;
   max-width: 89px !important;
   height: 52px !important;
-  background-image: url("../images/hive-vault-arc-logo.png?v=1");
+  background-image: url("../images/hva-logo-dark-transparent.png");
   background-position: left center;
   background-repeat: no-repeat;
   background-size: 100% auto;
   background-position: center;
 }
 
+header.framer-1lh532n .framer-lmhtya a.framer-93PRb,
 body:has(.framer-tiukq3) .framer-lmhtya a.framer-93PRb,
 body[data-hva-dark-header] .framer-lmhtya a.framer-93PRb {
   background-color: transparent;
@@ -264,6 +265,11 @@ html:lang(fr) .framer-vwyx9i .framer-EghX2.framer-14v7aht::before {
 
 .framer-12ajlcs .framer-rtmex0 img.framer-k28w4c {
   content: url("../images/HVAlogo-header.png?v=1");
+}
+
+.framer-rtmex0 img.framer-k28w4c,
+.framer-1q5fq66 .hva-arc-ring-mark,
+.framer-xap4cb .hva-arc-ring-mark {
   width: 76px !important;
   height: 44px !important;
   object-fit: contain !important;
@@ -907,4 +913,113 @@ html:has([data-hva-case-initial]) .framer-bz1hm8 .framer-1cs54wo-container img {
 /* Execution Flow — the Audit step focuses on analysis and its report. */
 .framer-4z20rj-container > .framer-jYGnD .framer-1yup5ae {
   display: none !important;
+}
+
+.framer-90fe47 .hva-hero-left-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+  opacity: 0.16;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.framer-90fe47 .framer-1gctfy7-container video,
+.framer-90fe47 .framer-uwpl5c-container video {
+  object-position: 82% center !important;
+}
+
+.framer-a6r03p :is(.framer-dmhs9q .framer-1fvgn4f, .framer-11fiuoo .framer-qg4tj2) {
+  display: none !important;
+}
+
+.framer-a6r03p .framer-dmhs9q:not(:has(.hva-case-stack-list)) {
+  display: none !important;
+}
+
+.hva-case-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hva-case-stack-list li {
+  padding: 7px 10px;
+  border: 1px solid #dbe0e6;
+  border-radius: 6px;
+  color: #101b2b;
+  font: 500 12px/1.4 "JetBrains Mono", monospace;
+}
+
+.hva-index-case-logo {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  width: 120px;
+  height: 54px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hva-index-case-logo[data-surface="dark"] {
+  background: #102333;
+}
+
+/* The full case study card is already a link. */
+.framer-a6r03p a.framer-jvQnz .framer-prmlbz {
+  display: none !important;
+}
+
+/* Keep the mark inside the image's animated clipping layer. */
+.framer-a6r03p .framer-1gv6zok-container div:has(> .hva-index-case-logo) {
+  position: relative;
+}
+
+[data-hva-case-stack-aligned] > [hidden] {
+  display: none !important;
+}
+
+.framer-relgq9:has(.hva-case-stack-list) .framer-1vn35ud {
+  display: none !important;
+}
+
+.framer-Nd3T2 .framer-176dq4n {
+  background:
+    linear-gradient(180deg, #0b1423 0%, rgb(11 20 35 / 52%) 54%, #0b1423 100%),
+    url("../images/about/earth-at-night.webp") center 54% / cover no-repeat;
+}
+
+.framer-Nd3T2 .framer-rg79p1 {
+  background:
+    linear-gradient(100deg, rgb(11 20 35 / 96%) 15%, rgb(11 20 35 / 80%)),
+    url("../images/about/workflow-collaboration.webp") center / cover no-repeat;
+  box-sizing: border-box;
+  border-radius: 20px;
+  padding: clamp(20px, 2.5vw, 36px) !important;
+  gap: 22px !important;
+}
+
+.framer-Nd3T2 :is(.framer-hqac0w img[src$="engineering-circuitry.webp"], .framer-1b1esmz img[src$="city-office.webp"]) {
+  filter: brightness(0.58);
+}
+
+.framer-Nd3T2 .framer-rg79p1 .framer-181vi6f p {
+  font-size: clamp(21px, 2vw, 29px) !important;
+  line-height: 1.22 !important;
+}
+
+.framer-Nd3T2 .framer-rg79p1 .framer-1fycj8p p {
+  color: #e0e7ef !important;
+  line-height: 1.55 !important;
 }

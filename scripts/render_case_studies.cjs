@@ -181,7 +181,7 @@ for (const [index, project] of studies.entries()) {
       const value = field.endsWith('title') ? title : field.endsWith('image') ? origin + project.hero.path : escape(project.summary);
       return tag.replace(/content="[^"]*"/i, () => 'content="' + value + '"');
     });
-  write(file, renderDetailCopy(renderNavigation(rendered, index), project).replace(/brand-theme\.js\?v=\d+/g, "brand-theme.js?v=21"));
+  write(file, renderDetailCopy(renderNavigation(rendered, index), project).replace(/brand-theme\.js\?v=\d+/g, 'brand-theme.js?v=27').replace(/brand-theme\.css\?v=\d+/g, 'brand-theme.css?v=42'));
 }
 
 module.exports = { shell, en, fr };

@@ -36,6 +36,7 @@
       "Team Workflow Coordination",
       "Operational Reporting"
     ],
+    "technologyStack": ["Docker","Next.js","Prisma","SQLite","React"],
     "integrations": [
       "Meta Lead Sync",
       "DocuSign",
@@ -192,6 +193,7 @@
       "Visit Planning and Preparation",
       "Operational Dashboard"
     ],
+    "technologyStack": ["Next.js","Render","PostgreSQL","React","Docker","Cloudflare"],
     "integrations": [
       "Role-Based Access",
       "Centralized Data Store",

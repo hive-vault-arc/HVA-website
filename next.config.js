@@ -33,10 +33,16 @@ const nextConfig = {
       { source: "/case-studies", destination: "/cases.html" },
       ...studies.map(({ slug }) => ({ source: `/case-studies/${slug}`, destination: `/cases/${slug}.html` })),
     ];
-    return [...aliases, { source: "/", destination: "/index.html" }, ...exportedHtmlPages(path.join(__dirname, "public")).map((page) => ({
-      source: `/${page.replace(/\.html$/, "")}`,
-      destination: `/${page}`,
-    }))];
+    return {
+      beforeFiles: [
+        { source: "/fr/:path*", destination: "/french-coming-soon" },
+        { source: "/fr.html", destination: "/french-coming-soon" },
+      ],
+      afterFiles: [...aliases, { source: "/", destination: "/index.html" }, ...exportedHtmlPages(path.join(__dirname, "public")).map((page) => ({
+        source: `/${page.replace(/\.html$/, "")}`,
+        destination: `/${page}`,
+      }))],
+    };
   },
 };
 

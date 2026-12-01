@@ -68,15 +68,6 @@
   "replacements": 1244,
   "variants": [
     {
-      "source": "assets/images/image-d2ec2149.png",
-      "edge": 512,
-      "width": 512,
-      "height": 256,
-      "source_bytes": 47384,
-      "variant_bytes": 10070,
-      "url": "/assets/optimized/e625c131a43332577a5a.webp"
-    },
-    {
       "source": "assets/images/image-cd0e8ab4.jpg",
       "edge": 512,
       "width": 384,
@@ -158,42 +149,6 @@
       "url": "/assets/optimized/51e14fb4527b5cb42239.webp"
     },
     {
-      "source": "assets/images/image-978d72c0.png",
-      "edge": 512,
-      "width": 512,
-      "height": 341,
-      "source_bytes": 363257,
-      "variant_bytes": 30178,
-      "url": "/assets/optimized/8a3716aa0e73c6727043.webp"
-    },
-    {
-      "source": "assets/images/image-978d72c0.png",
-      "edge": 1024,
-      "width": 1024,
-      "height": 682,
-      "source_bytes": 363257,
-      "variant_bytes": 80146,
-      "url": "/assets/optimized/f2e9530361b8c3faa6c0.webp"
-    },
-    {
-      "source": "assets/images/image-7b22f9eb.png",
-      "edge": 512,
-      "width": 512,
-      "height": 341,
-      "source_bytes": 88860,
-      "variant_bytes": 25634,
-      "url": "/assets/optimized/81c4b5fe158450126bee.webp"
-    },
-    {
-      "source": "assets/images/image-7b22f9eb.png",
-      "edge": 1024,
-      "width": 512,
-      "height": 341,
-      "source_bytes": 88860,
-      "variant_bytes": 25634,
-      "url": "/assets/optimized/81c4b5fe158450126bee.webp"
-    },
-    {
       "source": "assets/images/image-4ec2778d.png",
       "edge": 512,
       "width": 512,
@@ -201,42 +156,6 @@
       "source_bytes": 149284,
       "variant_bytes": 55882,
       "url": "/assets/optimized/c17dbda00a1b5840314b.webp"
-    },
-    {
-      "source": "assets/images/image-292c3d38.png",
-      "edge": 512,
-      "width": 512,
-      "height": 341,
-      "source_bytes": 328229,
-      "variant_bytes": 24378,
-      "url": "/assets/optimized/45fd90c4c9e564a9abe1.webp"
-    },
-    {
-      "source": "assets/images/image-292c3d38.png",
-      "edge": 1024,
-      "width": 1024,
-      "height": 682,
-      "source_bytes": 328229,
-      "variant_bytes": 67050,
-      "url": "/assets/optimized/b19d7131189af688db78.webp"
-    },
-    {
-      "source": "assets/images/image-80de5472.png",
-      "edge": 512,
-      "width": 512,
-      "height": 384,
-      "source_bytes": 120889,
-      "variant_bytes": 49882,
-      "url": "/assets/optimized/1c402996b857f01a9a12.webp"
-    },
-    {
-      "source": "assets/images/image-80de5472.png",
-      "edge": 1024,
-      "width": 512,
-      "height": 384,
-      "source_bytes": 120889,
-      "variant_bytes": 49882,
-      "url": "/assets/optimized/1c402996b857f01a9a12.webp"
     },
     {
       "source": "assets/images/image-f3c78b17.png",
