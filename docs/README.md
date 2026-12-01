@@ -1,0 +1,21 @@
+# H.V.A website SEO and online presence
+
+This is the website reference brought over from KV on 2026-12-01. Start with the [branch checklist](../khalid-seo-checklist.md) when preparing work on `khalid-seo`. Use these guides for the requirements, rationale, and evidence behind the checklist.
+
+| Guide | What it covers |
+| --- | --- |
+| [Online presence strategy](online-presence-strategy.md) | Founder decisions, ARC positioning, page scope, public proof, and ownership |
+| [Technical SEO](technical-seo.md) | Rendering, indexation, international routes, redirect mapping, and release checks |
+| [Content and AI discovery](content-and-ai-discovery.md) | Buyer questions, service and proof pages, structured data, and `llms.txt` |
+| [Sanity publishing](sanity-publishing.md) | Content models, localization, authorship, approvals, preview, and access |
+| [Off-site visibility](off-site-visibility.md) | Company profiles, Google Business Profile, LinkedIn, directories, and editorial tests |
+| [Audit and measurement](audit-and-measurement.md) | Dated results, the branch snapshot, open work, analytics, and accessibility |
+
+## Working context
+
+- `khalid-seo` starts from `dev` at `a63207f`. The worktree serves Framer-exported pages through Next.js and generates metadata during the export build. The local `main` tree has a separate Next.js implementation with route-aware metadata, a sitemap, Sanity queries, and consented GA4 code. Inspect those implementations on `main` as references for the branch work.
+- The December 1 implementation scope includes English, French, Spanish, and Arabic. Publication and indexing depend on the approved status of each page variant. [Branch checklist](../khalid-seo-checklist.md)
+- The October 30 release hold applies to production promotion and merges, domain assignment, and DNS changes. The branch checklist targets `dev` for review. [Sprint record](../plans/SPRINTS.md#release-constraint)
+- For a status decision, record the branch or deployment, date, URL, tool or check, and evidence. A historical site audit, an indexing request, and an HTML file on a branch answer distinct questions. [Audit and measurement](audit-and-measurement.md)
+
+The source notes at the end of each guide are paths relative to the KV vault. Company policy and internal records are maintained there. Platform guidance is linked at the point where it affects an implementation decision.
