@@ -1,6 +1,6 @@
 # Sanity publishing
 
-KV records the integration for website insights on July 2, 2026. Company `origin/main` at `304f39c` contains Studio, frontend queries, localized content and revalidation code. The `khalid-seo` export currently builds case studies from `content/case-studies.json`, including some Sanity-hosted media URLs. Reconcile the existing Studio models and queries with the four-language route inventory and the new templates. [Sanity and answer implementation sprint](sprints/aeo-02-answers-schema-and-sanity.md)
+KV records the integration for website insights on July 2, 2026. Company `origin/main` at `304f39c` contains Studio, frontend queries, localized content and revalidation code. The `khalid-seo` export currently builds case studies from `content/case-studies.json`, including some Sanity-hosted media URLs. Reconcile the existing Studio models and queries with the four-language route inventory and the new templates. [Sanity and answer implementation](sprints/in-code/aeo-02-answers-schema-and-sanity.md) · [Editorial and publishing operations](sprints/outside-code/ops-01-editorial-and-sanity.md)
 
 ## What Sanity can manage
 

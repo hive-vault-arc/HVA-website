@@ -1,6 +1,6 @@
 # H.V.A website route inventory
 
-Use this inventory with [SEO-01](sprints/seo-01-routing-and-indexing.md). The export snapshot is from `a63207f` on December 1, 2026. The established branch comparison is company `origin/main` at `304f39c`. Confirm the public URL and indexing evidence before approving a production redirect or canonical change.
+Use this inventory with [SEO-01](sprints/in-code/seo-01-routing-and-indexing.md). The export snapshot is from `a63207f` on December 1, 2026. The established branch comparison is company `origin/main` at `304f39c`. Confirm the public URL and indexing evidence before approving a production redirect or canonical change.
 
 ## Current export and main counterparts
 

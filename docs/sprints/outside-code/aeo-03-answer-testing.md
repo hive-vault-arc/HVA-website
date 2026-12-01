@@ -1,6 +1,6 @@
 # AEO-03 · Test answers and record corrections
 
-**Owner** Khalid. **Depends on** [AEO-01](aeo-01-buyer-questions.md) for approved questions, [AEO-02](aeo-02-answers-schema-and-sanity.md) for public answers and [SEO-03](seo-03-performance-and-measurement.md) for release evidence. Draft the panel while publication is pending.
+**Owner** Khalid. **Depends on** [AEO-01](aeo-01-buyer-questions.md) for approved questions, [AEO-02](../in-code/aeo-02-answers-schema-and-sanity.md) for public answers and [OPS-02](ops-02-release-indexing-and-analytics.md) for live release evidence. Draft the panel while publication is pending.
 
 ## Work
 
@@ -14,4 +14,4 @@
 - The panel has expected-answer references for all four languages. Published priority answers have three dated observations or a recorded access blocker.
 - Each factual mismatch has evidence, an owner, a correction decision and a retest date. The baseline can be repeated by another reviewer.
 
-[Audit and measurement guide](../audit-and-measurement.md) · [Google generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+[Audit and measurement guide](../../audit-and-measurement.md) · [Google generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)

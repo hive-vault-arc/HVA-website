@@ -1,6 +1,6 @@
 # GEO-03 · Reconcile public profiles and distribute approved proof
 
-**Owner** Khalid verifies site destinations and measurement. Company profile owners approve and publish updates. **Depends on** [GEO-01](geo-01-company-facts-and-crawlers.md) and an approved public proof URL from [GEO-02](geo-02-citable-proof.md).
+**Owner** Khalid verifies site destinations and measurement. Company profile owners approve and publish updates. **Depends on** [GEO-01](../in-code/geo-01-company-facts-and-crawlers.md) and an approved public proof URL from [GEO-02](../in-code/geo-02-citable-proof.md).
 
 ## Work
 
@@ -14,4 +14,4 @@
 - Priority company surfaces have a verified owner, URL and current identity. Unverified profiles stay out of `sameAs`.
 - At least one approved proof distribution has a source URL and a dated observation window, or an assigned external blocker. The team has a documented process to correct inaccurate listings and assess results.
 
-[Off-site visibility guide](../off-site-visibility.md) · [September authority inventory](https://github.com/hive-vault-arc/HVA-website/blob/304f39c/docs/seo/authority-surfaces.csv)
+[Off-site visibility guide](../../off-site-visibility.md) · [September authority inventory](https://github.com/hive-vault-arc/HVA-website/blob/304f39c/docs/seo/authority-surfaces.csv)

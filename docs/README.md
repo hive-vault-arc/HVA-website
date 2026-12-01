@@ -22,7 +22,7 @@ This is the website reference brought over from KV on 2026-12-01. Start with the
 ## Working context
 
 - `khalid-seo` starts from `dev` at `a63207f`. The worktree serves Framer-exported pages through Next.js and generates metadata during the export build. Company `origin/main` at `304f39c` has a separate Next.js implementation with route-aware metadata, a sitemap, Sanity queries and consented GA4. Inspect that commit when reusing code.
-- The December 1 scope includes English, French, Spanish and Arabic. Publication and indexing depend on the approved status of each page variant. [Four-language sprint](sprints/seo-02-four-language-content.md)
+- The December 1 scope includes English, French, Spanish and Arabic. Publication and indexing depend on the approved status of each page variant. [Four-language sprint](sprints/in-code/seo-02-four-language-content.md)
 - The October 30 release hold applies to production promotion and merges, domain assignment, and DNS changes. The branch checklist targets `dev` for review. [Sprint record](../plans/SPRINTS.md#release-constraint)
 - For a status decision, record the branch or deployment, date, URL, tool or check, and evidence. A historical site audit, an indexing request, and an HTML file on a branch answer distinct questions. [Audit and measurement](audit-and-measurement.md)
 

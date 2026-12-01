@@ -53,7 +53,7 @@ On December 1, `npm run check:export` failed in the Windows worktree because `hv
 | Accessibility and content polish | Fix FAQ semantics, heading order, hidden focusable controls, contrast, muted mobile text, footer alias repetition, and relevant image/preload behavior. Re-run the checks and compare with the dated audit. |
 | Company facts and profiles | Confirm the public phone across the website, profiles, signatures and approved collateral. Recheck company and founder profiles, public entity URLs and `sameAs`. Verify Google Business Profile eligibility and enhancement work. |
 | Indexing and discovery | Reconcile historical Search Console requests and blog/local-page checks. Verify Bing Webmaster Tools, sitemap, crawler and URL status, and enable IndexNow only where appropriate. |
-| Analytics and ownership | Verify direct GA4 and the approved Clarity integration behind analytics consent. Company `main` has the consent and GA4 code. Obtain property and deployment evidence when certifying an installation. [Performance and measurement sprint](sprints/seo-03-performance-and-measurement.md) |
+| Analytics and ownership | Verify direct GA4 and the approved Clarity integration behind analytics consent. Company `main` has the consent and GA4 code. Obtain property and deployment evidence when certifying an installation. [In-code instrumentation](sprints/in-code/seo-03-performance-and-measurement.md) · [Live measurement](sprints/outside-code/ops-02-release-indexing-and-analytics.md) |
 | CMS | Confirm the Sanity role, approval and backup-owner process, preview path, localized templates and first insights batch. [Publishing guide](sanity-publishing.md) |
 
 ## Measurement and ownership
