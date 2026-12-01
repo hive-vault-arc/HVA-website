@@ -5,6 +5,7 @@ out/
 
 .next-sprint*/
 .hva-backups/
+.hva-aeo/
 __pycache__/
 
 # Local preview logs and investigation output

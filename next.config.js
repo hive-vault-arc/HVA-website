@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const studies = require("./content/case-studies.json");
+const { readSnapshot } = require("./scripts/aeo/content.cjs");
 
 function exportedHtmlPages(directory, prefix = "") {
   return fs.readdirSync(directory, { withFileTypes: true })
@@ -14,6 +15,7 @@ function exportedHtmlPages(directory, prefix = "") {
 }
 
 const nextConfig = {
+  outputFileTracingIncludes: { "/hva-content/**": ["./.hva-aeo/site.json"] },
   turbopack: {
     root: process.cwd(),
   },
@@ -23,6 +25,9 @@ const nextConfig = {
       .filter((name) => /^font-[a-f0-9]+(?:-[a-f0-9]+)?\.woff2$/.test(name))
       .map((name) => ({ source: `/assets/fonts/${name}`, headers: cache }));
     return [{ source: "/assets/optimized/:asset*", headers: cache }, { source: "/assets/styles/:asset*", headers: cache }, { source: "/assets/inline-svg/:asset*", headers: cache }, ...fonts];
+  },
+  async redirects() {
+    return readSnapshot().redirects;
   },
   async rewrites() {
     // Framer changes links to clean paths after hydration. Serve the matching
@@ -35,6 +40,7 @@ const nextConfig = {
     ];
     return {
       beforeFiles: [
+        ...readSnapshot().routes,
         { source: "/fr/:path*", destination: "/french-coming-soon" },
         { source: "/fr.html", destination: "/french-coming-soon" },
       ],

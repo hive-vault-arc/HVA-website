@@ -1,0 +1,53 @@
+{
+  "previewOnly": true,
+  "routes": [
+    {
+      "id": "IuK2abzZBGOYd51ySRR7RH",
+      "locale": "en",
+      "type": "caseStudy",
+      "path": "/cases/top-tier-crm-transformation-program-real-estate-operations",
+      "pageKey": "immoworld",
+      "questionId": "delivery-proof"
+    },
+    {
+      "id": "bf6582bf-3e6b-40b5-a46b-6e3ae4ffcc34",
+      "locale": "en",
+      "type": "caseStudy",
+      "path": "/cases/healthcare-ai-receptionist-crm",
+      "pageKey": "healthcare-demo",
+      "questionId": "delivery-proof"
+    },
+    {
+      "locale": "en",
+      "id": "gg7RnZRpI6fQeqXVUf0jQW",
+      "path": "/blog/agentic-ai-autonomous-revolution",
+      "type": "post",
+      "pageKey": "agentic-ai",
+      "questionId": "agent-outcome"
+    },
+    {
+      "locale": "fr",
+      "id": "34022346-e4f6-4b91-bdf5-cb1aa6e1bb74",
+      "path": "/fr/blog/agentic-ai-autonomous-revolution",
+      "type": "post",
+      "pageKey": "agentic-ai",
+      "questionId": "agent-outcome"
+    },
+    {
+      "locale": "es",
+      "id": "i18n-es-gg7RnZRpI6fQeqXVUf0jQW",
+      "path": "/es/blog/revolucion-autonoma-ai-agencial",
+      "type": "post",
+      "pageKey": "agentic-ai",
+      "questionId": "agent-outcome"
+    },
+    {
+      "locale": "ar",
+      "id": "i18n-ar-gg7RnZRpI6fQeqXVUf0jQW",
+      "path": "/ar/المدونة/ثورة-عاملة-مستقلة",
+      "type": "post",
+      "pageKey": "agentic-ai",
+      "questionId": "agent-outcome"
+    }
+  ]
+}

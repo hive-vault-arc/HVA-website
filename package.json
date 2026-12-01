@@ -4,11 +4,14 @@
   "private": true,
   "description": "HVA website migration to Next.js with the Framer export preserved during transition.",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "node scripts/prepare_export.cjs && next build",
+    "dev": "node scripts/aeo/build.cjs && next dev --webpack",
+    "build": "node scripts/prepare_export.cjs && node scripts/aeo/build.cjs && next build",
     "start": "next start",
     "check:routes": "node scripts/check_export_routes.cjs",
     "check:export": "node scripts/verify_export.cjs",
+    "check:aeo": "node --test scripts/aeo/content.test.cjs",
+    "plan:aeo-backfill": "node scripts/aeo/plan-backfill.cjs",
+    "preview:aeo": "node scripts/aeo/build.cjs --preview && next dev --webpack --hostname 127.0.0.1",
     "build:gallery": "node scripts/build_project_gallery.cjs"
   },
   "dependencies": {

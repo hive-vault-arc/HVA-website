@@ -19,6 +19,13 @@
 .hva-case-page h2 h2{font-size:clamp(1.55rem,3vw,2.4rem)}
 .hva-case-page p{margin:0 0 1em}
 .hva-case-page section,.hva-case-page article>figure,.hva-case-page article>div{margin-block:28px}
+.hva-editorial-page article{max-inline-size:72ch;overflow-wrap:anywhere}
+.hva-editorial-page article h2{margin:0 0 .55em}
+.hva-editorial-page article figure{margin-inline:0}
+.hva-editorial-page article img{display:block;max-inline-size:100%;block-size:auto}
+.hva-editorial-page article summary{cursor:pointer;min-block-size:44px;padding-block:8px}
+.hva-editorial-page article summary:focus-visible{outline:3px solid #ad6514;outline-offset:4px}
+.hva-editorial-breadcrumb ol{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none;margin:0 0 1em}
 @media(max-width:720px){
  .hva-case-container{width:calc(100% - 28px)}
  .hva-case-header .hva-case-desktop{display:none}
