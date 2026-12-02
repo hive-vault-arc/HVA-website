@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "top-tier-crm-transformation-program-real-estate-operations",
+    "source": "https://hivevaultarc.com/case-studies/top-tier-crm-transformation-program-real-estate-operations",
+    "title": "ImmoWorld CRM Operating System for Real Estate Operations",
+    "summary": "ImmoWorld brought lead intake, property tours, follow-ups and reporting into one CRM. HVA reported 40% faster lead response and a 25% lift in tour-to-lease conversion.",
+    "client": "ImmoWorld",
+    "industry": "Real Estate",
+    "status": "Live operational rollout since May 2025",
+    "hero": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/6f9e55a5cc118517fcc864848ea6aef541d86c9e-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+      "alt": "ImmoWorld performance dashboard showing lead, deal and activity reporting.",
+      "path": "/assets/images/case-studies/top-tier-crm-transformation-program-real-estate-operations-0.webp",
+      "width": 1600,
+      "height": 962
+    },
+    "images": [
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/6f9e55a5cc118517fcc864848ea6aef541d86c9e-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+        "alt": "ImmoWorld performance dashboard showing lead, deal and activity reporting.",
+        "path": "/assets/images/case-studies/top-tier-crm-transformation-program-real-estate-operations-0.webp",
+        "width": 1600,
+        "height": 962
+      },
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/acb1fbd1d6424306a937072db8e6282b3b7eeb2f-600x1120.webp?w=1200&fm=webp&q=90&fit=max",
+        "alt": "ImmoWorld mobile visit calendar connecting prospect, project, time and assigned team.",
+        "path": "/assets/images/case-studies/top-tier-crm-transformation-program-real-estate-operations-2.webp",
+        "width": 600,
+        "height": 1120
+      }
+    ],
+    "modules": [
+      "Lead Intake and Routing",
+      "Buyer-Journey Pipeline",
+      "Team Workflow Coordination",
+      "Operational Reporting"
+    ],
+    "technologyStack": ["Docker","Next.js","Prisma","SQLite","React"],
+    "integrations": [
+      "Meta Lead Sync",
+      "DocuSign",
+      "Pipeline Automation",
+      "BI Reporting"
+    ],
+    "metrics": [
+      {
+        "value": "40%",
+        "title": "Faster lead response",
+        "description": "Measured after centralizing intake and follow-up.",
+        "label": "HVA-reported result"
+      },
+      {
+        "value": "25%",
+        "title": "Higher tour-to-lease conversion",
+        "description": "Reported after the team standardized its pipeline and follow-up.",
+        "label": "HVA-reported result"
+      },
+      {
+        "value": "100%",
+        "title": "Cross-team visibility",
+        "description": "Sales and operations share one live view of leads, properties and follow-up work.",
+        "label": "HVA-reported result"
+      }
+    ],
+    "challenge": "Sales and operations worked across three disconnected tools. Duplicate records and missed follow-ups slowed the path from first inquiry to property tour, and leadership had no reliable view of the pipeline.",
+    "solution": "Hive Vault Arc consolidated lead intake and routing, pipeline stages and automated follow-ups into one role-based CRM. Sales and operations share a live view of each lead, with reporting for leadership.",
+    "quote": "Immoworld did not have to adapt to a generic system; Hive Vault Arc designed the CRM around the reality of our real-estate operations.",
+    "attribution": "Founder & CEO",
+    "logo": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/614ad5b7e162d5932e923c4b037a2954b4a11c5d-483x158.webp?w=800&fm=webp&q=90&fit=max",
+      "alt": "ImmoWorld Luxury Real Estate logo",
+      "path": "/assets/images/case-studies/top-tier-crm-transformation-program-real-estate-operations-3.webp",
+      "width": 483,
+      "height": 158
+    },
+    "testimonial": "https://cdn.sanity.io/files/0zprc9fo/production/6a699ae9d004871062fe12def8ea62f2b8585847.pdf",
+    "galleryImage": "/assets/images/case-studies/top-tier-crm-transformation-program-real-estate-operations-gallery.webp",
+    "logoSurface": "dark"
+  },
+  {
+    "slug": "premium-advice-training-keepzen-digital-academy",
+    "source": "https://hivevaultarc.com/case-studies/premium-advice-training-keepzen-digital-academy",
+    "title": "Premium Advice & Training x KeepZen Digital Academy",
+    "summary": "Premium Advice & Training and KeepZen share one digital academy spanning two brands and eight modules, from program discovery through exams and reporting.",
+    "client": "Premium Advice & Training",
+    "industry": "Education & Professional Training",
+    "status": "Delivered digital academy; operational metrics pending client confirmation",
+    "hero": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/b5d18b69bb12dc72231c3903b91e5e29ccc842b9-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+      "alt": "Premium Advice & Training learner workspace showing course access and progress.",
+      "path": "/assets/images/case-studies/premium-advice-training-keepzen-digital-academy-0.webp",
+      "width": 1600,
+      "height": 962
+    },
+    "images": [
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/b5d18b69bb12dc72231c3903b91e5e29ccc842b9-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+        "alt": "Premium Advice & Training learner workspace showing course access and progress.",
+        "path": "/assets/images/case-studies/premium-advice-training-keepzen-digital-academy-0.webp",
+        "width": 1600,
+        "height": 962
+      },
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/8d3c0b2fd3c71a32045c7c8a3502f16995e39219-600x1120.webp?w=1200&fm=webp&q=90&fit=max",
+        "alt": "Premium Advice & Training mobile course view showing the active learning path.",
+        "path": "/assets/images/case-studies/premium-advice-training-keepzen-digital-academy-2.webp",
+        "width": 600,
+        "height": 1120
+      }
+    ],
+    "modules": [
+      "Dual-Brand Program Discovery",
+      "Registration, Approval, and Formation Assignment",
+      "Learner Dashboard and Progress Tracking",
+      "PDF and Video Course Delivery",
+      "QCM and Timed Evaluations",
+      "Scheduled and Document-Based Exams",
+      "Submission Review and Resubmission",
+      "Academy Administration and Reporting"
+    ],
+    "integrations": [
+      "Secure Account Approval",
+      "PDF and Video Learning Content",
+      "QCM and Timed Quiz Engine",
+      "Document Upload and Validation",
+      "Scheduled Exam Access",
+      "Progress and Results Reporting"
+    ],
+    "metrics": [
+      {
+        "value": "2 brands",
+        "title": "On one academy",
+        "description": "Premium Advice & Training and KeepZen share one digital academy.",
+        "label": "System scope"
+      },
+      {
+        "value": "8 modules",
+        "title": "Enrollment to reporting",
+        "description": "The modules cover program discovery, enrollment, learning, assessment and administration.",
+        "label": "System scope"
+      },
+      {
+        "value": "6 components",
+        "title": "Delivery capabilities",
+        "description": "Capabilities include approval, learning content, timed quizzes, document validation, exam access and reporting.",
+        "label": "System scope"
+      }
+    ],
+    "challenge": "Both brands needed to serve learners through their own programs while giving staff one place to approve enrollment, deliver lessons, review submissions and track progress.",
+    "solution": "Hive Vault Arc built a role-based academy that takes learners from registration and approval through assigned PDF and video lessons, timed quizzes and scheduled exams. Staff manage access, review documents and track results in the same workspace.",
+    "quote": "HIVE VAULT ARC a transformé notre façon de délivrer nos formations. Des premiers jalons jusqu'à la livraison finale, leur engagement envers la qualité et la rapidité a établi un nouveau standard pour ce que nous pensions possible.",
+    "attribution": "GASMI Marouane Chef de projet & Consultant junior",
+    "logo": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/0cda0cc0b6e2df2ae63f6f96addbebd20091e5b1-400x400.webp?w=800&fm=webp&q=90&fit=max",
+      "alt": "Premium Advice & Training logo",
+      "path": "/assets/images/case-studies/premium-advice-training-keepzen-digital-academy-3.webp",
+      "width": 400,
+      "height": 400
+    },
+    "testimonial": "https://cdn.sanity.io/files/0zprc9fo/production/ddb342921f6d299e5e09abe964e0a2a414938475.pdf",
+    "galleryImage": "/assets/images/case-studies/premium-advice-training-keepzen-digital-academy-gallery.webp"
+  },
+  {
+    "slug": "tarik-rami-immobilier",
+    "source": "https://hivevaultarc.com/case-studies/tarik-rami-immobilier",
+    "title": "Tarik Rami Immobilier: Centralized Project and Client Platform",
+    "summary": "Tarik Rami Immobilier brought property projects, client records, follow-ups and visits into one workspace with six operational modules.",
+    "client": "Tarik Rami Immobilier",
+    "industry": "Real Estate",
+    "status": "Delivered and in active team use; interface values are illustrative and no performance metrics are claimed",
+    "hero": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/cb384bf6a16d9edb1bdbb01250ff00aa2ee631ff-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+      "alt": "Tarik Rami Immobilier opportunities workspace showing pipeline stages, owners and next actions.",
+      "path": "/assets/images/case-studies/tarik-rami-immobilier-0.webp",
+      "width": 1600,
+      "height": 962
+    },
+    "images": [
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/cb384bf6a16d9edb1bdbb01250ff00aa2ee631ff-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+        "alt": "Tarik Rami Immobilier opportunities workspace showing pipeline stages, owners and next actions.",
+        "path": "/assets/images/case-studies/tarik-rami-immobilier-0.webp",
+        "width": 1600,
+        "height": 962
+      }
+    ],
+    "modules": [
+      "Centralized Project Portfolio",
+      "Client and Prospect Records",
+      "Property Requirements and Matching",
+      "Ownership and Next-Action Tracking",
+      "Visit Planning and Preparation",
+      "Operational Dashboard"
+    ],
+    "technologyStack": ["Next.js","Render","PostgreSQL","React","Docker","Cloudflare"],
+    "integrations": [
+      "Role-Based Access",
+      "Centralized Data Store",
+      "Responsive Web Interface",
+      "Search and Filters",
+      "Visit Scheduling",
+      "Activity History"
+    ],
+    "metrics": [
+      {
+        "value": "1 platform",
+        "title": "For projects, clients and visits",
+        "description": "Advisers use one workspace for property projects, client records and visits.",
+        "label": "System scope"
+      },
+      {
+        "value": "6 modules",
+        "title": "Intake to visit planning",
+        "description": "Six modules cover projects, client records, property matching, ownership, visit planning and oversight.",
+        "label": "System scope"
+      },
+      {
+        "value": "6 capabilities",
+        "title": "Platform capabilities",
+        "description": "Role-based access, shared data, a responsive interface, search, scheduling and activity history.",
+        "label": "System scope"
+      }
+    ],
+    "challenge": "Property requirements, client context and next actions were scattered across conversations and working files. Advisers needed to know who owned each follow-up and what was planned for the next visit.",
+    "solution": "Hive Vault Arc built a shared workspace that links client requirements and property recommendations to an adviser, a next action and a planned visit. The desktop dashboard supports coordination, and advisers can open the same records on mobile.",
+    "reviewer": "Tarik Rami",
+    "logo": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/c3364c63ecaa9df91985f7782ef8d473d7a05093-1343x487.webp?w=800&fm=webp&q=90&fit=max",
+      "alt": "Tarik Rami Immobilier logo",
+      "path": "/assets/images/case-studies/tarik-rami-immobilier-2.webp",
+      "width": 800,
+      "height": 290
+    },
+    "galleryImage": "/assets/images/case-studies/tarik-rami-immobilier-gallery.webp"
+  },
+  {
+    "slug": "healthcare-ai-receptionist-crm",
+    "source": "https://hivevaultarc.com/case-studies/healthcare-ai-receptionist-crm",
+    "title": "AI Receptionist CRM — Administrative Workflow Demo",
+    "summary": "A reception workflow demo connects WhatsApp-style inquiries, appointment scheduling, reminders and staff handoff using synthetic data.",
+    "client": "",
+    "industry": "Healthcare & Life Sciences",
+    "status": "Concept demonstration using synthetic data",
+    "hero": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/907482a795e5ab608dbe617bc3d4ae761f9fb890-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+      "alt": "AI receptionist appointments workspace showing administrative scheduling and staff handoff controls.",
+      "path": "/assets/images/case-studies/healthcare-ai-receptionist-crm-0.webp",
+      "width": 1600,
+      "height": 962
+    },
+    "images": [
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/907482a795e5ab608dbe617bc3d4ae761f9fb890-1752x1053.webp?w=2200&fm=webp&q=90&fit=max",
+        "alt": "AI receptionist appointments workspace showing administrative scheduling and staff handoff controls.",
+        "path": "/assets/images/case-studies/healthcare-ai-receptionist-crm-0.webp",
+        "width": 1600,
+        "height": 962
+      },
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/89f52e310043799be877d2a33fb1ad897b35bae0-1200x2240.webp?w=1200&fm=webp&q=90&fit=max",
+        "alt": "WhatsApp-style reception conversation showing appointment intake, confirmation and human handoff.",
+        "path": "/assets/images/case-studies/healthcare-ai-receptionist-crm-2.webp",
+        "width": 857,
+        "height": 1600
+      }
+    ],
+    "modules": [
+      "Conversation and reception queue",
+      "Appointment availability and scheduling",
+      "Reminder and staff handoff controls"
+    ],
+    "integrations": [
+      "WhatsApp-style conversation interface",
+      "Appointment scheduling workspace",
+      "Human reception review"
+    ],
+    "metrics": [
+      {
+        "value": "3 workflows",
+        "label": "System scope",
+        "title": "Reception workflows",
+        "description": "The demo covers conversation triage, appointment scheduling, and reminders with staff handoff."
+      },
+      {
+        "value": "Synthetic data",
+        "label": "System scope",
+        "title": "For every scenario",
+        "description": "All demo interactions and appointment records use synthetic data."
+      },
+      {
+        "value": "1 handoff",
+        "title": "To reception staff",
+        "description": "The demo includes a handoff from the automated conversation to a human reviewer.",
+        "label": "System scope"
+      }
+    ],
+    "challenge": "Reception staff need to keep appointment requests, availability and confirmations in view while spotting conversations that need a person to take over.",
+    "solution": "The demo follows an inquiry through the conversation queue, availability checks and appointment scheduling, then shows reminders and how the conversation is handed to reception staff. It uses synthetic data for each step.",
+    "galleryImage": "/assets/images/case-studies/healthcare-ai-receptionist-crm-gallery.webp"
+  },
+  {
+    "slug": "multilingual-whatsapp-ai-agent",
+    "source": "https://hivevaultarc.com/case-studies/multilingual-whatsapp-ai-agent",
+    "title": "Multilingual WhatsApp lead workflow",
+    "summary": "An illustrative WhatsApp workflow shows how property inquiries move from multilingual intake to qualification, property matching and visit handoff.",
+    "client": "",
+    "industry": "Real Estate",
+    "status": "Illustrative workflow reconstruction",
+    "hero": {
+      "source": "https://cdn.sanity.io/images/0zprc9fo/production/8d29269ecc5c64d3b52dbd0100e3acef2891e7e3-1400x1000.webp?w=2200&fm=webp&q=90&fit=max",
+      "alt": "Two WhatsApp phone screens showing French and Dutch lead workflows in Tangier",
+      "path": "/assets/images/case-studies/multilingual-whatsapp-ai-agent-0.webp",
+      "width": 1400,
+      "height": 1000
+    },
+    "images": [
+      {
+        "source": "https://cdn.sanity.io/images/0zprc9fo/production/54c553c5feebe87e296441eaca2771a393a6cdf2-1200x2240.webp?w=1200&fm=webp&q=90&fit=max",
+        "alt": "WhatsApp conversation in English showing lead qualification and visit handoff.",
+        "path": "/assets/images/case-studies/multilingual-whatsapp-ai-agent-1.webp",
+        "width": 857,
+        "height": 1600
+      }
+    ],
+    "modules": [
+      "Customer Operations Engine",
+      "Automation and Orchestration Layer",
+      "Revenue and Pipeline Control"
+    ],
+    "integrations": [
+      "WhatsApp Business API",
+      "HubSpot",
+      "Google Calendar",
+      "n8n workflow runner",
+      "PostgreSQL"
+    ],
+    "metrics": [
+      {
+        "value": "1 agent",
+        "title": "Multilingual intake agent",
+        "description": "One agent handles reception, initial qualification and handoff.",
+        "label": "System scope"
+      },
+      {
+        "value": "3 modules",
+        "title": "Lead workflow modules",
+        "description": "The modules cover customer operations, automation and pipeline control.",
+        "label": "System scope"
+      },
+      {
+        "value": "5 systems",
+        "title": "Connected systems",
+        "description": "The documented architecture uses WhatsApp, HubSpot, Google Calendar, n8n and PostgreSQL.",
+        "label": "System scope"
+      }
+    ],
+    "challenge": "WhatsApp and phone inquiries can arrive after hours or with incomplete details. Repeated triage costs staff time and can delay a useful response.",
+    "solution": "The demonstration shows one agent collecting lead details, matching relevant projects and passing visit requests to staff. The documented architecture connects WhatsApp, HubSpot, Google Calendar, n8n and PostgreSQL.",
+    "galleryImage": "/assets/images/case-studies/multilingual-whatsapp-ai-agent-gallery.webp"
+  }
+]
