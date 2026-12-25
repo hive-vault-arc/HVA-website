@@ -1,0 +1,28 @@
+{
+  "080fe1754867bf26.gif": {
+    "type": "image",
+    "file": "080fe1754867bf26.webp"
+  },
+  "b90458be8c92252e.gif": {
+    "type": "image",
+    "file": "b90458be8c92252e.webp"
+  },
+  "cc2588be1d3919bf.gif": {
+    "type": "video",
+    "file": "cc2588be1d3919bf.mp4",
+    "poster": "cc2588be1d3919bf.poster.webp"
+  },
+  "d3581367cf014baa.gif": {
+    "type": "image",
+    "file": "d3581367cf014baa.webp"
+  },
+  "d91985a13de2bda6.gif": {
+    "type": "image",
+    "file": "d91985a13de2bda6.webp"
+  },
+  "fd84bf0d91e7729e.gif": {
+    "type": "video",
+    "file": "fd84bf0d91e7729e.mp4",
+    "poster": "fd84bf0d91e7729e.poster.webp"
+  }
+}

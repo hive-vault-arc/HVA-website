@@ -1,0 +1,1 @@
+export function BlogsWeKeptTheStudioToOneRoomMoreOn() { return (<section data-origin-name={"More On"} className={"origin-babeoo"}><div data-origin-name={"Blogs List"} className={"origin-viart4"}></div></section>); }

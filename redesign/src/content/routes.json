@@ -1,0 +1,184 @@
+[
+  {
+    "route": "/blogs",
+    "id": "blogs",
+    "scope": "origin-route-blogs",
+    "title": "Journal — Origin®",
+    "description": "Notes from the studio in Dubai on identity, packaging and photography, written by the people who make the work."
+  },
+  {
+    "route": "/blogs/a-fixed-price-is-a-design-decision",
+    "id": "blogs-a-fixed-price-is-a-design-decision",
+    "scope": "origin-route-blogs-a-fixed-price-is-a-design-decision",
+    "title": "A fixed price is a design decision. — Origin®",
+    "description": "Why Origin prices every project as one fixed fee, agreed in the scope before work starts, and how Sprint, Project and Partner fees are set."
+  },
+  {
+    "route": "/blogs/cast-people-not-looks",
+    "id": "blogs-cast-people-not-looks",
+    "scope": "origin-route-blogs-cast-people-not-looks",
+    "title": "Cast people, not looks. — Origin®",
+    "description": "Origin's casting brief is one paragraph about a person: what they do, what they carry, where they would be. Nothing about the face, and why."
+  },
+  {
+    "route": "/blogs/designing-for-a-station-wall-not-a-phone",
+    "id": "blogs-designing-for-a-station-wall-not-a-phone",
+    "scope": "origin-route-blogs-designing-for-a-station-wall-not-a-phone",
+    "title": "Designing for a station wall, not a phone. — Origin®",
+    "description": "A metro poster gets two seconds from twelve metres away. How Origin designs out-of-home for that distance first and fits it to a phone afterwards."
+  },
+  {
+    "route": "/blogs/restraint-is-not-the-same-as-empty",
+    "id": "blogs-restraint-is-not-the-same-as-empty",
+    "scope": "origin-route-blogs-restraint-is-not-the-same-as-empty",
+    "title": "Restraint is not the same as empty. — Origin®",
+    "description": "Why a quiet pack takes more decisions than a loud one, shown on Sunbase's one-colour tube and Toki's can with no wordmark."
+  },
+  {
+    "route": "/blogs/shooting-on-concrete-instead-of-seamless",
+    "id": "blogs-shooting-on-concrete-instead-of-seamless",
+    "scope": "origin-route-blogs-shooting-on-concrete-instead-of-seamless",
+    "title": "Shooting on concrete instead of seamless. — Origin®",
+    "description": "Seamless paper makes every product look like a render. Why Origin moved most packaging shoots onto grey concrete this year, and what it cost."
+  },
+  {
+    "route": "/blogs/the-handover-is-the-last-design-task",
+    "id": "blogs-the-handover-is-the-last-design-task",
+    "scope": "origin-route-blogs-the-handover-is-the-last-design-task",
+    "title": "The handover is the last design task. — Origin®",
+    "description": "How Origin hands over a project: named files, short guidelines, checked dielines and a walk-through with your team and printer, so reorders need no studio."
+  },
+  {
+    "route": "/blogs/three-questions-before-we-name-anything",
+    "id": "blogs-three-questions-before-we-name-anything",
+    "scope": "origin-route-blogs-three-questions-before-we-name-anything",
+    "title": "Three questions before we name anything. — Origin®",
+    "description": "Before Origin discusses taste, every name on a shortlist has to pass three tests: say it, spell it after hearing it once, and own the domain."
+  },
+  {
+    "route": "/blogs/two-days-of-listening-before-we-draw-anything",
+    "id": "blogs-two-days-of-listening-before-we-draw-anything",
+    "scope": "origin-route-blogs-two-days-of-listening-before-we-draw-anything",
+    "title": "Two days of listening before we draw anything. — Origin®",
+    "description": "Every Origin project starts with two days where the product is made and sold, and a written note of what we heard that you correct before we draw."
+  },
+  {
+    "route": "/blogs/we-kept-the-studio-to-one-room",
+    "id": "blogs-we-kept-the-studio-to-one-room",
+    "scope": "origin-route-blogs-we-kept-the-studio-to-one-room",
+    "title": "We kept the studio to one room. — Origin®",
+    "description": "Origin works from one north-lit room at Lime House in Al Quoz, Dubai: five desks, one long table and a wall that holds four projects at a time."
+  },
+  {
+    "route": "/blogs/we-stopped-doing-the-big-reveal",
+    "id": "blogs-we-stopped-doing-the-big-reveal",
+    "scope": "origin-route-blogs-we-stopped-doing-the-big-reveal",
+    "title": "We stopped doing the big reveal. — Origin®",
+    "description": "Origin doesn't do big reveals. Clients see swatches, proofs and contact sheets the day we make them, so the final files hold no surprises."
+  },
+  {
+    "route": "/blogs/why-reforms-wordmark-lives-on-the-hem",
+    "id": "blogs-why-reforms-wordmark-lives-on-the-hem",
+    "scope": "origin-route-blogs-why-reforms-wordmark-lives-on-the-hem",
+    "title": "Why Reform's wordmark lives on the hem. — Origin®",
+    "description": "Reform rebuilds salvaged denim, so pockets and panels move from piece to piece. Why the wordmark went on a woven label folded into the hem."
+  },
+  {
+    "route": "/contact",
+    "id": "contact",
+    "scope": "origin-route-contact",
+    "title": "Contact — Origin®",
+    "description": "New work, press or a question about something we made. Write to us and a person replies within two working days."
+  },
+  {
+    "route": "/",
+    "id": "home",
+    "scope": "origin-route-home",
+    "title": "Brand, Packaging & Photography Studio — Origin®",
+    "description": "Origin is a brand, packaging and photography studio making calm, considered identities and the tangible things that carry them."
+  },
+  {
+    "route": "/legal/privacy-policy",
+    "id": "legal-privacy-policy",
+    "scope": "origin-route-legal-privacy-policy",
+    "title": "Privacy policy — Origin®",
+    "description": "Privacy policy for Origin®, a five-person identity, packaging and photography studio in Al Quoz, Dubai."
+  },
+  {
+    "route": "/legal/terms-of-service",
+    "id": "legal-terms-of-service",
+    "scope": "origin-route-legal-terms-of-service",
+    "title": "Terms of service — Origin®",
+    "description": "Terms of service for Origin®, a five-person identity, packaging and photography studio in Al Quoz, Dubai."
+  },
+  {
+    "route": "/studio",
+    "id": "studio",
+    "scope": "origin-route-studio",
+    "title": "Studio — Origin®",
+    "description": "We make identities, packaging and photography for makers and founders. Five people in Al Quoz, Dubai, and you talk to the ones doing the work."
+  },
+  {
+    "route": "/work",
+    "id": "work",
+    "scope": "origin-route-work",
+    "title": "Work — Origin®",
+    "description": "Identity, packaging and photography by Origin®, a five-person studio in Al Quoz, Dubai. Brands from matcha to streetwear, all of it paid work."
+  },
+  {
+    "route": "/work/dendezeiro®",
+    "id": "work-dendezeiro",
+    "scope": "origin-route-work-dendezeiro",
+    "title": "Dendezeiro® — Origin®",
+    "description": "A one-day summer campaign for Dendezeiro® streetwear, shot at midday on one street, with a short loop cut from the same set."
+  },
+  {
+    "route": "/work/flux-coffee",
+    "id": "work-flux-coffee",
+    "scope": "origin-route-work-flux-coffee",
+    "title": "Flux Coffee — Origin®",
+    "description": "A two-week Sprint for Flux Coffee in Dubai: a heavy, rounded wordmark, a small mascot and a takeaway tray for their croissant bagels."
+  },
+  {
+    "route": "/work/legacy-jewellries",
+    "id": "work-legacy-jewellries",
+    "scope": "origin-route-work-legacy-jewellries",
+    "title": "Legacy  — Origin®",
+    "description": "A one-day campaign for Legacy Jewellery, shot through leaves in daylight, with light retouching so each stone keeps its real colour."
+  },
+  {
+    "route": "/work/noir-room-coffe-vinyl",
+    "id": "work-noir-room-coffe-vinyl",
+    "scope": "origin-route-work-noir-room-coffe-vinyl",
+    "title": "Noir Room® — Origin®",
+    "description": "Identity and print for Noir Room®, a Dubai coffee bar and record shop: one wordmark and one character from morning cups to late-night flyers."
+  },
+  {
+    "route": "/work/reform-clothing",
+    "id": "work-reform-clothing",
+    "scope": "origin-route-work-reform-clothing",
+    "title": "Reform — Origin®",
+    "description": "Identity, packaging and a launch shoot for Reform, a Dubai label that rebuilds salvaged denim into one-off jackets, jeans and skirts."
+  },
+  {
+    "route": "/work/salty",
+    "id": "work-salty",
+    "scope": "origin-route-work-salty",
+    "title": "Salty — Origin®",
+    "description": "Identity, packaging and launch photography for Salty: three flavoured salts in one box size, made for the snack aisle, not the spice rack."
+  },
+  {
+    "route": "/work/sunbase-skin",
+    "id": "work-sunbase-skin",
+    "scope": "origin-route-work-sunbase-skin",
+    "title": "Sunbase — Origin®",
+    "description": "Identity, packaging and a short launch film for Sunbase: a daily mineral SPF 50 in a calm white tube made to live by the sink."
+  },
+  {
+    "route": "/work/toki",
+    "id": "work-toki",
+    "scope": "origin-route-work-toki",
+    "title": "Toki — Origin®",
+    "description": "A two-week Sprint for Toki, a Dubai matcha brand: a redrawn wordmark and one green across a pouch, a box, a tin and a can."
+  }
+]

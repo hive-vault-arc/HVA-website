@@ -1,0 +1,95 @@
+.expertise-page {
+  --ep-ink: #101e2b;
+  --ep-muted: #626b74;
+  --ep-line: #dce2e5;
+  color: var(--ep-ink);
+  background: #fafafa;
+  font-family: var(--site-font);
+  padding: clamp(100px, 9vw, 145px) clamp(22px, 5vw, 80px) clamp(64px, 8vw, 120px);
+}
+.expertise-page *, .expertise-page *::before, .expertise-page *::after { box-sizing: border-box; }
+.expertise-page__wrap { max-width: 1320px; margin-inline: auto; }
+.expertise-page h1, .expertise-page h2, .expertise-page h3, .expertise-page p { margin: 0; }
+.expertise-page h1 {
+  font-size: clamp(30px, 3.1vw, 56px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.expertise-page h2 {
+  font-size: clamp(30px, 3.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.expertise-page h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; }
+.expertise-page p { line-height: 1.55; }
+.expertise-page__hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 100px);
+  align-items: center;
+}
+.expertise-page__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.expertise-page__back {
+  color: var(--ep-muted);
+  text-decoration: none;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 8px;
+}
+.expertise-page__back:hover { color: var(--ep-ink); text-decoration: underline; text-underline-offset: 4px; }
+.expertise-page__eyebrow, .expertise-page__number { color: var(--ep-muted); font-size: 13px; font-weight: 500; }
+.expertise-page__lead { color: var(--ep-muted); font-size: 16px; max-width: 560px; }
+.expertise-page__hero-image, .expertise-page__card-image {
+  overflow: hidden;
+  background: #f0efec;
+  border-radius: clamp(18px, 2vw, 28px);
+}
+.expertise-page__hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 1.42; object-fit: cover; }
+.expertise-page__section { margin-top: clamp(64px, 8vw, 120px); }
+.expertise-page__deliverables {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 40px);
+  margin-top: 32px;
+}
+.expertise-page__deliverable, .expertise-page__stages > div { border-top: 1px solid var(--ep-line); padding-top: 20px; }
+.expertise-page__deliverable h3, .expertise-page__stages h3 { margin-top: 14px; }
+.expertise-page__deliverable p, .expertise-page__stages p, .expertise-page__card p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--ep-muted);
+}
+.expertise-page__process {
+  padding: clamp(28px, 4vw, 60px);
+  border-radius: clamp(20px, 2vw, 30px);
+  background: #f0f2f3;
+}
+.expertise-page__process .expertise-page__lead { margin-top: 12px; }
+.expertise-page__stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.expertise-page__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 28px; }
+.expertise-page__card { display: block; color: inherit; text-decoration: none; min-width: 0; scroll-margin-top: 100px; }
+.expertise-page__card-image img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
+.expertise-page__card-copy { padding: 16px 2px 0; }
+.expertise-page__card :is(h2, h3) { display: flex; justify-content: space-between; gap: 12px; font-size: clamp(19px, 1.6vw, 24px); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; }
+.expertise-page__card :is(h2, h3) span { font-size: 18px; flex: none; }
+.expertise-page__card:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: 4px; }
+.expertise-page a:focus-visible { outline: 2px solid #315d79; outline-offset: 5px; border-radius: 4px; }
+.expertise-page__directory-head { max-width: 720px; }
+.expertise-page__directory-head .expertise-page__lead { margin-top: 16px; }
+.expertise-page--directory .expertise-page__cards { margin-top: clamp(36px, 5vw, 72px); row-gap: 40px; }
+@media (max-width: 800px) {
+  .expertise-page__hero { grid-template-columns: 1fr; gap: 28px; }
+  .expertise-page__hero-image img { aspect-ratio: 1.65; }
+  .expertise-page__deliverables, .expertise-page__stages { grid-template-columns: 1fr; gap: 20px; }
+  .expertise-page__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .expertise-page__cards { grid-template-columns: 1fr; }
+  .expertise-page__intro { gap: 15px; }
+}
