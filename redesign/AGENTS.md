@@ -23,3 +23,13 @@ Ali approved `public/media/hva-amber-glass-reference.png` as a reusable visual r
 ## CTA design
 
 Keep the approved CTA design, geometry, typography and hover animation unchanged. Reuse the existing CTA for new placements. Change its appearance only when Ali explicitly requests a CTA design change.
+
+## Redesign app conventions
+
+This directory is a standalone Next.js app within the H.V.A website repository. Use its own package lock and run its commands here.
+
+- Keep routes and request handlers in `app/`, page composition in `src/components/pages/`, shared navigation and footer in `src/components/layout/`, and feature sections in `src/components/sections/`. Recovered content lives in feature folders under `sections/recovered/`. Keep interaction state in `interactive/`, effects and shader code in `motion/`, and site data in `src/site/`.
+- Follow the H.V.A vault's Project Agent Operating Playbook. Keep normal source files under 300 lines and prefer functions under 50 lines. Split by responsibility at framework-native boundaries. Longer recovered markup, translations, and tightly coupled rendering or interaction code warrant review before extraction.
+- Preserve existing stylesheet order. Ordered entry files in `app/` import feature styles in `app/styles/`. Keep generated route styles and media in `public/`.
+- Keep assets, routes, content and accessibility behavior intact during refactors. Verify representative routes at desktop and mobile widths. Compare rendered output against a baseline before calling a refactor complete.
+- `public/styles/` contains generated route snapshots. `tools/migrate.mjs` is a one-time archive migration utility; both are exceptions to the normal source-size guideline.

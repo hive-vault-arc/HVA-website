@@ -1,0 +1,115 @@
+/* H.V.A typography. Keep artwork, controls and dark media treatments intact. */
+:root {
+  --hva-night-navy: #0b1726;
+  --hva-deep-navy: #1a2535;
+  --hva-amber: #e8a838;
+  --hva-ink: #101e2b;
+  --hva-heading-secondary: #101e2b;
+  --hva-body: var(--hva-ink);
+  --hva-muted: var(--hva-ink);
+  --hva-button: #132536;
+}
+
+body { color: var(--hva-ink); }
+
+.home-trusted > p { color: var(--hva-ink); }
+.partner-logo-strip__mark {
+  display: block;
+  width: 74px;
+  height: 56px;
+  background-color: var(--hva-ink);
+  -webkit-mask: var(--partner-mark) center / contain no-repeat;
+  mask: var(--partner-mark) center / contain no-repeat;
+}
+
+:root [id="main"] main section {
+  --token-c97d807a-bdbe-4208-b21b-fe19958845cd: var(--hva-ink) !important;
+  --token-f9ffecb0-c698-47ab-a5ae-27e74c6045c7: var(--hva-heading-secondary) !important;
+  --token-f6842ee5-1dd4-4756-9c76-e972f6e27709: var(--hva-muted) !important;
+}
+
+/* Navy CTA fill with the original light hover treatment. */
+:root [id="main"] .origin-MXsQD {
+  --token-fd25108c-9c29-419d-b9d9-7bbce0ce8c1a: var(--hva-button) !important;
+  --token-2f033d0e-44d3-4c02-946d-4202b4bbd080: #f5f5f5 !important;
+  --token-c97d807a-bdbe-4208-b21b-fe19958845cd: var(--hva-button) !important;
+}
+:root [id="main"] .origin-MXsQD.origin-m05kc3,
+:root [id="main"] .home-hero__primary,
+:root [id="main"] .hva-journal__all {
+  background-color: var(--hva-button) !important;
+}
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-xx6wmx {
+  background-color: var(--hva-button) !important;
+}
+:root [id="main"] .home-hero__primary::before {
+  background-color: #f5f5f5;
+}
+:root [id="main"] .home-hero__primary:is(:hover, :focus-visible),
+:root [id="main"] .hva-journal__all:is(:hover, :focus-visible) {
+  color: var(--hva-button) !important;
+}
+:root [id="main"] .home-hero__primary .home-hero__arrow {
+  background-color: var(--hva-button);
+}
+
+.home-hero__content h1, .home-services__header h2,
+.home-faq__heading h2, .site-navbar__links a, .site-navbar__menu,
+.hva-footer__email, .hva-footer__nav a { color: var(--hva-ink); }
+.home-hero__content h1 span, .home-services__header h2 span,
+.home-faq__heading h2 span { color: var(--hva-heading-secondary); }
+.home-hero__content p, .home-services__header p, .home-faq__heading p,
+.home-hero__status, .home-hero__secondary { color: var(--hva-muted); }
+
+.home-hero__content .home-hero__subtitle {
+  width: min(100%, 840px);
+  max-width: 840px;
+  color: #626b74;
+}
+
+.home-team { padding: clamp(64px, 8vw, 120px) 24px; text-align: center; }
+.home-team__orb { width: 120px; height: 120px; margin: 0 auto 12px; }
+.home-team header h2 { margin: 0; font-size: clamp(32px, 3.5vw, 52px); font-weight: 500; letter-spacing: -.045em; }
+.home-team header p, .home-team__card p { color: #626b74; }
+.home-team__grid { width: min(100%, 1000px); margin: 40px auto 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: start; }
+.home-team__card { overflow: hidden; border-radius: 24px; background: #f1f3f4; }
+.home-team__card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; }
+.home-team__card > div { padding: 20px; }
+.home-team__card h3, .home-team__card p { margin: 0; }
+.home-team__card h3 { font-size: 22px; font-weight: 500; }
+.home-team > a { color: var(--hva-ink); text-underline-offset: 4px; }
+@media (max-width: 640px) { .home-team__grid { grid-template-columns: 1fr; } }
+
+.home-services__card-heading h3, .home-faq .local-faq > button {
+  color: var(--hva-ink);
+}
+.home-services__content p, .home-faq .local-faq-content p {
+  color: var(--hva-body);
+}
+.home-services__number { color: var(--hva-muted); }
+
+:root [id="main"] main section [data-origin-name="Lead"] .origin-text,
+:root [id="main"] main section [data-origin-name="Lead"].origin-text {
+  --origin-text-color: var(--hva-muted) !important;
+}
+:root [id="main"] main section [data-origin-name="Heading"] h2 .origin-text .origin-text {
+  --origin-text-color: var(--hva-heading-secondary) !important;
+}
+.origin-te9j4m-container [data-origin-name="Title"] .origin-text {
+  --origin-text-color: var(--hva-heading-secondary) !important;
+}
+.origin-te9j4m-container [data-origin-name="Title"] .origin-text .origin-text {
+  --origin-text-color: var(--hva-ink) !important;
+}
+.origin-te9j4m-container [data-origin-name="Lead"] .origin-text {
+  --origin-text-color: var(--hva-muted) !important;
+}
+
+.hva-footer { color: var(--hva-ink); }
+.hva-footer__phone, .hva-footer__location, .hva-footer__menu-label,
+.hva-footer__legal, .hva-footer__credit, .hva-footer__newsletter p {
+  color: var(--hva-muted);
+}
+.hva-journal__header > p, .hva-pricing__header > p { color: var(--hva-muted); }
+:focus-visible { outline-color: var(--hva-heading-secondary); }
+.hva-footer :is(a, button, input):focus-visible { outline-color: var(--hva-heading-secondary); }

@@ -1,0 +1,188 @@
+
+/* Each homepage service has its own surface and hover treatment. */
+.home-services .home-services__grid {
+  gap: clamp(14px, 1.5vw, 24px);
+}
+.home-services .home-services__card {
+  --card-wash: #e6effa;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #dce1e6;
+  border-radius: 18px;
+  background: #fff;
+  transition: transform 350ms cubic-bezier(.22,1,.36,1),
+    border-color 350ms ease, box-shadow 350ms ease;
+}
+.home-services .home-services__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 75% 85%, var(--card-wash), transparent 76%);
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+.home-services .home-services__card:has(.service-preview--1) { --card-wash: #ece6f8; }
+.home-services .home-services__card:has(.service-preview--2) { --card-wash: #f8ebd3; }
+.home-services .home-services__card:has(.service-preview--3) { --card-wash: #dcefe8; }
+.home-services .home-services__card:has(.service-preview--4) { --card-wash: #e2e8fb; }
+.home-services .home-services__card:has(.service-preview--5) { --card-wash: #e3efdf; }
+.home-services .home-services__visual:has(.service-preview) {
+  border: 0;
+  border-bottom: 1px solid #e2e6ea;
+  border-radius: 0;
+}
+.home-services .home-services__content {
+  padding: 18px 20px 16px;
+}
+.home-services .home-services__card:focus-within {
+  border-color: #9caec3;
+}
+.home-services .home-services__card:focus-within::before { opacity: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-services .home-services__card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--card-wash) 65%, #8193a7);
+    box-shadow: 0 12px 25px -14px #273b5555;
+  }
+  .home-services .home-services__card:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-services .home-services__card,
+  .home-services .home-services__card::before { transition: none; }
+}
+
+/* White diagrams with H.V.A navy and yellow, shared by both service grids. */
+.home-services__card:has(.service-diagram) {
+  --card-wash: #fff;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f3f5f7;
+  border: 0;
+  box-shadow: 0 8px 24px -14px rgba(31, 48, 68, .28), 0 2px 6px rgba(31, 48, 68, .035);
+  border-radius: 18px;
+  transition: transform 300ms cubic-bezier(.22,1,.36,1), border-color 300ms ease, box-shadow 300ms ease;
+}
+.home-services__card:has(.service-diagram)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(125deg, #a9c4e4 10%, #dbe5f1 43%, #eed69c 85%);
+  mask-image: radial-gradient(ellipse 190px 155px at var(--pointer-x) var(--pointer-y),
+    #000 0%, rgba(0,0,0,.7) 34%, transparent 85%);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.home-services__card:has(.service-diagram) .home-services__visual {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  max-height: 235px;
+  background: transparent;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 0;
+}
+.home-services__card:has(.service-diagram) .home-services__card-heading { border-bottom: 0; }
+.home-services__card:has(.service-diagram) .home-services__visual::before { display: none; }
+.service-diagram { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; color: #192b43; }
+.service-diagram > .service-diagram__svg { width: 94%; height: 94%; min-height: 0; max-height: 94%; }
+.service-diagram__wire { fill: none; stroke: #344c68; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.service-diagram__glyph { fill: none; stroke: #263e5b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.service-diagram__node, .service-diagram__hub { stroke-width: 2.4; }
+.service-diagram__flow {
+  fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 12 88; animation: service-flow 3s linear infinite; animation-play-state: paused;
+}
+.service-diagram.is-moving .service-diagram__flow { animation-play-state: running; }
+.service-diagram__node, .service-diagram__hub, .service-diagram__detail { fill: #fff; stroke: #344c68; }
+.service-diagram__label { fill: #243a54; stroke: #fff; }
+.service-diagram__flow { stroke: #e5a928; }
+.service-diagram__branch.is-active .service-diagram__wire,
+.service-diagram__control[aria-pressed="true"] .service-diagram__node,
+.service-diagram__control:focus-visible .service-diagram__node { stroke: #b98117; }
+.service-diagram__control[aria-pressed="true"] .service-diagram__node { fill: #fff8e6; }
+.home-services .home-services__card:has(.service-diagram):focus-within,
+.hva-capabilities .home-services__card:has(.service-diagram):focus-within { border-color: transparent; }
+.home-services__card:has(.service-diagram):has(:focus-visible) { outline: 2px solid #344c68; outline-offset: 3px; }
+@media (hover: hover) {
+  .home-services__card:has(.service-diagram):hover::before { opacity: .18; }
+  .home-services .home-services__card:has(.service-diagram):hover,
+  .hva-capabilities .home-services__card:has(.service-diagram):hover {
+    transform: none;
+    border-color: transparent;
+    box-shadow: 0 12px 28px -14px rgba(31, 48, 68, .32), 0 2px 6px rgba(31, 48, 68, .035);
+  }
+}
+.home-services .home-services__card:has(.service-diagram):focus-within::before,
+.hva-capabilities .home-services__card:has(.service-diagram):focus-within::before { opacity: 0; }
+@media (hover: hover) {
+  .home-services .home-services__card:has(.service-diagram):hover::before,
+  .hva-capabilities .home-services__card:has(.service-diagram):hover::before { opacity: .18; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-diagram__flow { animation: none; stroke-dasharray: none; opacity: .35; }
+  .home-services__card:has(.service-diagram),
+  .home-services__card:has(.service-diagram)::before { transition: none; }
+}
+
+/* Platform marks sit above the diagrams at a consistent size. */
+.service-diagram__platforms {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  z-index: 1;
+  pointer-events: none;
+}
+.service-diagram__platforms span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e0e5eb;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px #263e5b16;
+}
+.service-diagram__platforms img { width: 19px; height: 19px; object-fit: contain; }
+.service-diagram > .service-diagram__svg {
+  position: absolute;
+  left: 3%;
+  top: 19%;
+  width: 94%;
+  height: 77%;
+  max-height: 77%;
+}
+.home-services__card:has(.service-diagram) .home-services__card-heading h3,
+.hva-capabilities .home-services__card:has(.service-diagram) .home-services__card-heading h3 {
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.22;
+}
+.home-services__card:has(.service-diagram) .home-services__card-body p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.home-services__card:has(.service-diagram) {
+  transition: transform 550ms cubic-bezier(.22,1,.36,1), border-color 400ms ease, box-shadow 550ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-services .home-services__card:has(.service-diagram):hover,
+  .hva-capabilities .home-services__card:has(.service-diagram):hover {
+    transform: translateY(-5px);
+    border-color: #c5d2e1;
+    box-shadow: 0 15px 28px -17px #263e5b50;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-services__card:has(.service-diagram) { transition: none; }
+}

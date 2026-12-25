@@ -8,6 +8,8 @@ import { localHref, navCopy, cases, type Locale } from "@/site/navigation-conten
 import { projectDetails } from "@/site/project-details";
 import { projectTranslations } from "@/site/project-translations";
 import { ExpertiseDetail } from "./ExpertisePages";
+import { IndustryWork } from "./industry/IndustryWork";
+import { RelatedIndustries } from "./industry/RelatedIndustries";
 
 const labels = {
   en: {
@@ -53,25 +55,7 @@ export function DirectoryDetail({ kind, slug, locale = "en" }: { kind: "expertis
       </div>
     </header>
 
-    <div className="hva-editorial__wrap industry-detail__gallery">
-      <figure className="industry-detail__visual" data-project={Boolean(example)}>
-        <img src={`/media/${visual.primary}`} alt={example ? t.projectImage : ""} decoding="async" />
-        {example && <figcaption>{example.title}</figcaption>}
-      </figure>
-      <div className="industry-detail__visual industry-detail__visual--secondary">
-        <img src={`/media/${visual.secondary}`} alt="" loading="lazy" decoding="async" />
-      </div>
-    </div>
-
-    <section className="hva-editorial__wrap industry-detail__section" aria-labelledby="industry-work">
-      <h2 id="industry-work">{t.work}</h2>
-      <ul className="industry-detail__work">
-        {detail.work.map((work, i) => <li key={work}>
-          <h3>{work}</h3>
-          <p>{notes[i]}</p>
-        </li>)}
-      </ul>
-    </section>
+    <IndustryWork visual={visual} projectName={example?.title} projectImageLabel={t.projectImage} heading={t.work} work={detail.work} notes={notes} />
 
     {example && story && <section className="hva-editorial__wrap industry-detail__example" aria-labelledby="industry-project">
       <h2 id="industry-project">{t.example}</h2>
@@ -84,26 +68,6 @@ export function DirectoryDetail({ kind, slug, locale = "en" }: { kind: "expertis
       </div>
     </section>}
 
-    <section className="hva-editorial__wrap industry-detail__section" aria-labelledby="industry-related">
-      <div className="industry-detail__related-head">
-        <h2 id="industry-related">{t.more}</h2>
-        <Link className="hva-editorial__link industry-detail__text-link" href={href("/industries")}>
-          {t.all}<ArrowUpRight />
-        </Link>
-      </div>
-      <ul className="industry-detail__related">
-        {visual.related.map(id => {
-          const relatedIndex = industries.findIndex(item => item.id === id);
-          const relatedDetail = localizedDirectoryDetail(id, locale);
-          return <li key={id}>
-            <Link className="industry-detail__card" href={href(`/industries/${id}`)}>
-              <img src={`/media/${industryVisuals[id].primary}`} alt="" loading="lazy" decoding="async" />
-              <h3>{names[relatedIndex]}<ArrowUpRight /></h3>
-              <p>{relatedDetail.intro}</p>
-            </Link>
-          </li>;
-        })}
-      </ul>
-    </section>
+    <RelatedIndustries related={visual.related} locale={locale} names={names} heading={t.more} all={t.all} />
   </article>;
 }

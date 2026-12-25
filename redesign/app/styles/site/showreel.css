@@ -1,0 +1,152 @@
+
+/* Origin's showreel layout places the title and playback controls over the cover. */
+.home-showreel {
+  width: 100%;
+  padding: 0 4px;
+  background: transparent;
+}
+.home-showreel__intro {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.home-showreel__intro h2 {
+  font-family: var(--site-font);
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 500 !important;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin: 0;
+  max-width: 390px;
+  text-wrap: balance;
+  color: #fff;
+}
+.home-showreel__intro p {
+  font-family: var(--site-font);
+  font-size: 15px;
+  font-weight: 400 !important;
+  line-height: 1.5;
+  color: #e0e5ee;
+  margin: 14px auto 0 !important;
+  max-width: 390px;
+}
+.home-showreel__cover {
+  position: relative;
+  width: 100%;
+  height: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #0b1726;
+  color: #fff;
+}
+.home-showreel__art, .home-showreel__cover::after, .home-showreel__content {
+  position: absolute;
+  inset: 0;
+}
+.home-showreel__art {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: scale(1.05);
+  transition: transform 800ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.home-showreel__art img {
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 100%;
+  height: 130%;
+  max-width: none;
+  object-fit: cover;
+  object-position: left center;
+}
+.home-showreel__cover::after {
+  content: "";
+  background: linear-gradient(180deg, rgba(20,20,20,.54) 22.796%, rgba(171,171,171,0) 100%);
+  pointer-events: none;
+}
+.home-showreel__content {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+.home-showreel__duration {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(31,31,31,.35);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.home-showreel__logo {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  width: clamp(120px, 13vw, 205px);
+  height: auto;
+  filter: none;
+  background: rgba(255,255,255,.85);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.home-showreel__play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(56px, 5vw, 96px);
+  height: clamp(56px, 5vw, 96px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(24, 24, 24, .62);
+  border: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  isolation: isolate;
+  transition: background-color 300ms ease, transform 300ms ease;
+}
+.home-showreel__play svg { position: relative; z-index: 1; width: 26px; height: 26px; }
+.home-showreel__play:hover { background: rgba(24, 24, 24, .6); }
+.home-showreel__play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* Separate the film cover from the surrounding light page. */
+.home-showreel__cover::after {
+  background: rgba(11, 23, 38, .58);
+}
+.home-showreel__art img { top: 0; height: 100%; object-position: center; }
+.home-showreel__art { transform: none; }
+.home-showreel__logo {
+  display: block;
+  background: transparent;
+  padding: 0;
+  filter: brightness(0) invert(1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-showreel__cover:hover .home-showreel__art,
+  .home-showreel__cover:focus-within .home-showreel__art { transform: scale(1.07); }
+  .home-showreel__cover:hover .home-showreel__play,
+  .home-showreel__cover:focus-within .home-showreel__play { transform: translate(-50%, -50%) scale(1.04); }
+}
+@media (max-width: 600px) {
+  .home-showreel__cover { height: 520px; }
+  .home-showreel__play { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-showreel__art, .home-showreel__play { transition: none; }
+  .home-showreel__art { transform: none; }
+  .home-showreel__play:hover { transform: translate(-50%, -50%); }
+}

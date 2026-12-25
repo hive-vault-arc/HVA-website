@@ -1,0 +1,164 @@
+
+/* H.V.A capability artwork */
+.hva-capabilities {
+  width: 100%; padding: 96px 16px; display: flex; flex-direction: column;
+  align-items: center; gap: 64px;
+}
+.hva-capabilities__header { text-align: center; }
+.hva-capabilities__header h2 {
+  margin: 0; font-size: clamp(36px, 4vw, 48px); line-height: 1.12;
+  letter-spacing: -.035em; color: #14191e;
+}
+.hva-capabilities__header h2 span { color: #62666a; }
+.hva-capabilities__header p {
+  max-width: 340px; margin: 24px auto 0; color: #5a5a5a; font-size: 15px; line-height: 1.45;
+}
+.hva-capabilities__grid {
+  width: 100%; max-width: 1440px; display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 3.08fr); gap: 2px;
+  border-radius: 32px; overflow: hidden;
+}
+.hva-capabilities__meta { display: grid; grid-template-rows: 1fr 1fr; gap: 2px; }
+.hva-capabilities__overview, .hva-capabilities__action {
+  border-radius: 32px; background: #f8f8f7; padding: 24px;
+  display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+}
+.hva-capabilities__overview { min-height: 235px; }
+.hva-capabilities__orbit {
+  --orbit-radius: clamp(42px, 5.1vw, 78px);
+  --orbit-size: clamp(34px, 3.6vw, 56px);
+  width: 100%; flex: 1; min-height: calc(var(--orbit-radius) * 2 + var(--orbit-size) + 12px);
+  position: relative; overflow: hidden;
+}
+.hva-capabilities__orbit-track {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  animation: hva-orbit-turn 24s linear infinite; animation-play-state: paused;
+}
+.hva-capabilities__orbit-position {
+  position: absolute; width: var(--orbit-size); height: var(--orbit-size);
+  transform: rotate(var(--orbit-angle)) translateY(calc(-1 * var(--orbit-radius))) translate(-50%, -50%);
+  transform-origin: 0 0;
+}
+.hva-capabilities__orbit-counter {
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9); box-shadow: 0 2px 7px rgba(11,23,38,.14);
+  animation: hva-orbit-upright 24s linear infinite; animation-play-state: paused;
+}
+.hva-capabilities__orbit.is-visible .hva-capabilities__orbit-track,
+.hva-capabilities__orbit.is-visible .hva-capabilities__orbit-counter { animation-play-state: running; }
+.hva-capabilities__orbit img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes hva-orbit-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes hva-orbit-upright {
+  from { transform: rotate(calc(-1 * var(--orbit-angle))); }
+  to { transform: rotate(calc(-360deg - var(--orbit-angle))); }
+}
+.hva-capabilities__overview p, .hva-capabilities__action p { margin: 0; }
+.hva-capabilities__overview p { font-size: 14px; color: #575c62; }
+.hva-capabilities__overview strong { color: #142331; font-weight: 650; }
+.hva-capabilities__action p { max-width: 225px; font-size: 22px; line-height: 1.25; color: #182532; }
+.hva-capabilities__action .home-hero__primary { align-self: flex-start; margin-top: 28px; }
+.hva-capabilities__slide {
+  position: relative; min-height: 600px; overflow: hidden; border-radius: 32px;
+  background-color: #0b1726; background-size: cover; background-position: center;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.hva-capabilities__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hva-capabilities__shade {
+  background: linear-gradient(90deg, rgba(8,17,28,.78), rgba(8,17,28,.18) 66%, rgba(8,17,28,.28)),
+    linear-gradient(0deg, rgba(8,17,28,.82), transparent 70%);
+}
+.hva-capabilities__slide--light .hva-capabilities__shade {
+  background: radial-gradient(ellipse 17% 14% at 4% 6%, #f8f7f5 22%, transparent 100%),
+    linear-gradient(90deg, transparent 54%, rgba(248,247,245,.94) 76%),
+    linear-gradient(0deg, #f8f7f5, rgba(248,247,245,.88) 15%, transparent 37%);
+}
+.hva-capabilities__slide--light {
+  background-color: #f8f7f5;
+  background-size: cover;
+  background-position: center;
+}
+.hva-capabilities__art {
+  position: absolute; top: 8%; left: 8%; width: 53%; height: 65%;
+  pointer-events: none; mix-blend-mode: multiply;
+}
+.hva-capabilities__art img {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain;
+}
+.hva-capabilities__art img.hva-capabilities__art-echo {
+  inset: auto -5% 0 auto; width: 42%; height: 42%; transform: rotate(22deg);
+}
+.hva-capabilities__slide--light .hva-capabilities__brand { color: #142331; }
+.hva-capabilities__slide--light .hva-capabilities__copy,
+.hva-capabilities__slide--light .hva-capabilities__copy h3,
+.hva-capabilities__slide--light .hva-capabilities__copy p { color: #142331; }
+.hva-capabilities__copy {
+  position: relative; z-index: 1; color: #fff; min-height: 600px; box-sizing: border-box;
+  width: 64%; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+}
+.hva-capabilities__brand { font-size: 18px; font-weight: 700; letter-spacing: .02em; }
+.hva-capabilities__copy h3 { margin: 0 0 12px; color: #fff; font-size: clamp(28px, 3vw, 42px); line-height: 1.12; letter-spacing: -.03em; }
+.hva-capabilities__copy p { margin: 0; color: #e2e6ea; font-size: 17px; line-height: 1.45; }
+.hva-capabilities .local-testimonial-rail { min-width: 0; min-height: 600px; }
+.hva-capabilities .local-testimonial-slide { height: 100%; }
+.hva-capabilities .trl-index { z-index: 4; }
+.hva-capabilities .trl-ixw { height: auto; max-height: 384px; overflow-y: auto; }
+.hva-capabilities .trl-ix { flex-shrink: 0; }
+.hva-capabilities .local-testimonial-rail:has(.hva-capabilities__slide--light) .trl-index {
+  --trl-text: #142331; --trl-muted: #354351; --trl-base: #354351;
+  --trl-rule: rgba(20,35,49,.22);
+}
+.hva-capabilities .local-testimonial-rail:has(.hva-capabilities__slide--light) .trl-ix { color: #354351; }
+.hva-capabilities .local-testimonial-rail:has(.hva-capabilities__slide--light) .trl-ix.trl-on,
+.hva-capabilities .local-testimonial-rail:has(.hva-capabilities__slide--light) .trl-ix:hover { color: #0b1726; }
+.hva-capabilities .trl-index { --trl-text: #fff; --trl-muted: #d3d9df; --trl-base: #e1e5e9; }
+.hva-capabilities .trl-ix { color: #c4ccd5; }
+.hva-capabilities .trl-ix.trl-on, .hva-capabilities .trl-ix:hover { color: #fff; }
+@container trl (max-width: 960px) {
+  .hva-capabilities__slide--light { background-size: 100% auto; background-position: center top; background-repeat: no-repeat; }
+  .hva-capabilities__slide--light .hva-capabilities__shade {
+    background: linear-gradient(0deg, #f8f7f5 0%, rgba(248,247,245,.96) 52%, transparent 72%);
+  }
+  .hva-capabilities__art { top: 5%; left: 15%; width: 65%; height: 40%; }
+  .hva-capabilities__copy { width: 100%; padding: 32px 32px 450px; }
+  .hva-capabilities__slide, .hva-capabilities__copy, .hva-capabilities .local-testimonial-rail { min-height: 640px; }
+  .hva-capabilities .trl-index { left: 32px; right: 32px; bottom: 32px; }
+}
+@media (max-width: 809px) {
+  .hva-capabilities { padding: 64px 16px; gap: 36px; }
+  .hva-capabilities__grid { grid-template-columns: 1fr; gap: 4px; }
+  .hva-capabilities__meta { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 4px; }
+  .hva-capabilities__overview, .hva-capabilities__action { padding: 20px; border-radius: 24px; }
+  .hva-capabilities__overview { min-height: 150px; }
+  .hva-capabilities__orbit { min-height: 90px; }
+  .hva-capabilities__action p { font-size: 18px; }
+  .hva-capabilities__slide { border-radius: 24px; }
+}
+@media (max-width: 600px) {
+  .hva-capabilities__copy { padding: 24px 24px 430px; }
+  .hva-capabilities .trl-index { left: 24px; right: 24px; bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hva-capabilities .local-testimonial-slide { animation: none; }
+  .hva-capabilities__orbit-track, .hva-capabilities__orbit-counter { animation: none; }
+}
+
+/* Match the original template's Inter display and body settings in this section. */
+.hva-capabilities {
+  font-family: "Inter Variable", Inter, Arial, sans-serif;
+  font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+}
+.hva-capabilities .hva-capabilities__header h2,
+.hva-capabilities .hva-capabilities__copy h3 {
+  font-weight: 500 !important; font-variation-settings: "opsz" 32, "wght" 500 !important;
+  letter-spacing: -.02em; line-height: 1.2;
+}
+.hva-capabilities .hva-capabilities__header h2 { font-size: clamp(34px, 3.2vw, 48px); }
+.hva-capabilities .hva-capabilities__copy h3 { font-size: clamp(28px, 2.7vw, 38px); }
+.hva-capabilities p {
+  font-weight: 400 !important; font-variation-settings: "opsz" 14, "wght" 400 !important;
+}
+.hva-capabilities .trl-ix-c { font-weight: 500; letter-spacing: -.02em; }
+@media (max-width: 809px) {
+  .hva-capabilities__orbit { --orbit-radius: 30px; --orbit-size: 26px; }
+}

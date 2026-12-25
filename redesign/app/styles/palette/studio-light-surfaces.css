@@ -1,0 +1,191 @@
+
+/* The About Us accordion sits on a light surface. */
+.origin-route-studio [data-origin-name="FAQ"] .local-faq {
+  color: var(--hva-ink);
+  border-bottom-color: #d1d9df;
+}
+.origin-route-studio [data-origin-name="FAQ"] .local-faq > button,
+.origin-route-studio [data-origin-name="FAQ"] .local-faq[data-open="true"] > button {
+  color: var(--hva-ink);
+}
+.origin-route-studio [data-origin-name="FAQ"] .local-faq > button:hover,
+.origin-route-studio [data-origin-name="FAQ"] .local-faq[data-open="true"] > button {
+  background: #e7edf2;
+}
+.origin-route-studio [data-origin-name="FAQ"] .local-faq > button > span {
+  color: var(--hva-body);
+  border-color: #a7b6c2;
+}
+.origin-route-studio [data-origin-name="FAQ"] .local-faq[data-open="true"] > button > span {
+  color: var(--hva-button);
+  border-color: var(--hva-muted);
+}
+.origin-route-studio [data-origin-name="FAQ"] .local-faq-content p {
+  color: var(--hva-body);
+}
+.origin-route-studio [data-origin-name="FAQ"] .local-faq > button:focus-visible {
+  outline-color: var(--hva-heading-secondary);
+}
+
+.origin-route-studio .hva-client-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* Use the full content width for the About Us sections with a spacer column. */
+@media (min-width: 810px) {
+  .origin-route-studio :is([data-origin-name="Clients"], [data-origin-name="Awards"],
+    [data-origin-name="Services"], [data-origin-name="Team"]) > [data-origin-name="Header"] > [data-origin-name="Spacer"],
+  .origin-route-studio :is([data-origin-name="Clients"], [data-origin-name="Services"]) > [data-origin-name="Content"] > [data-origin-name="Spacer"] {
+    display: none !important;
+  }
+  .origin-route-studio :is([data-origin-name="Clients"], [data-origin-name="Awards"],
+    [data-origin-name="Services"], [data-origin-name="Team"]) > [data-origin-name="Header"] > [data-origin-name="Heading Group"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+  .origin-route-studio .selected-projects-content {
+    flex: none !important;
+    width: 100% !important;
+    align-self: stretch !important;
+  }
+  .origin-route-studio [data-origin-name="Services"] [data-origin-name="Services List"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .origin-route-studio [data-origin-name="Services"] [data-origin-name="Heading Group"] h3,
+  .origin-route-studio [data-origin-name="Services"] [data-origin-name="Heading Group"] h3 span {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .origin-route-studio [data-origin-name="Services"] [data-origin-name="Heading Group"] > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Stack the two smaller team cards beside the CEO portrait. */
+@media (min-width: 810px) {
+  .origin-route-studio #team [data-origin-name="Grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    height: clamp(620px, 66.67vw, 800px) !important;
+  }
+  .origin-route-studio #team [data-origin-name="Grid"] > [data-origin-name="Team Card"] {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .origin-route-studio #team [data-origin-name="List"] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .origin-route-studio #team [data-origin-name="Team Card"] > div,
+  .origin-route-studio #team [data-origin-name="Team Card"] .origin-LOVEl,
+  .origin-route-studio #team [data-origin-name="List"] > [data-origin-name="Team Card"],
+  .origin-route-studio #team [data-origin-name="List"] > [data-origin-name="Team Card"] > div,
+  .origin-route-studio #team [data-origin-name="List"] > [data-origin-name="Team Card"] .origin-LOVEl {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+.origin-route-studio .hva-studio-facts {
+  width: 100%;
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 48px 16px 64px;
+  color: var(--hva-button);
+}
+.origin-route-studio .hva-studio-facts h2 {
+  margin: 0 0 24px;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.origin-route-studio .hva-studio-facts dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+.origin-route-studio .hva-studio-facts dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding-top: 16px;
+  border-top: 1px solid #cbd5dd;
+}
+.origin-route-studio .hva-studio-facts dt {
+  color: var(--hva-body);
+  font-size: 14px;
+}
+.origin-route-studio .hva-studio-facts dd {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.1;
+}
+@media (max-width: 809px) {
+  .origin-route-studio .hva-studio-facts {
+    padding: 32px 16px 48px;
+  }
+  .origin-route-studio .hva-studio-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The team is introduced above, so the company overview needs no second portrait. */
+.origin-route-studio [data-origin-name="About"] [data-origin-name="Authors List"] {
+  display: none !important;
+}
+
+/* Midnight navy for secondary text on the site's light surfaces. */
+.home-hero__content h1 span,
+.home-hero__content p,
+.home-hero__status,
+.home-hero__secondary,
+.home-services__header h2 span,
+.home-services__header p,
+.home-services__card-heading span,
+.home-services__card-label,
+.home-faq__heading h2 span,
+.home-faq__heading p,
+.home-faq .local-faq--template .local-faq-content p,
+.studio-status,
+.hva-article__category,
+.hva-article__byline,
+.hva-pricing__header h2 span,
+.hva-pricing__header p,
+.hva-pricing__meta,
+.hva-pricing__intro,
+.hva-pricing__option p,
+.hva-pricing__help p,
+.hva-pricing__feature li span,
+.hva-pricing__quote small,
+.hva-pricing__option-bottom,
+.hva-pricing__option-bottom strong,
+.hva-journal__header > p,
+.hva-journal__meta,
+.hva-journal__meta span:first-child,
+.hva-journal__title p,
+.hva-journal__author small,
+.hva-footer__availability,
+.hva-footer__socials a,
+.navbar-menu-panel__meta,
+.navbar-menu-panel__legal,
+.navbar-menu-panel__article-meta,
+.navbar-menu-panel__article p,
+.navbar-menu-panel__author,
+.navbar-menu-panel__contact-top,
+.navbar-menu-panel__socials {
+  color: var(--hva-ink);
+}

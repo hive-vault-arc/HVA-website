@@ -1,0 +1,101 @@
+
+/* Center the About page's section titles while keeping body copy readable. */
+.origin-route-studio :is([data-origin-name="Team"], [data-origin-name="About"],
+  [data-origin-name="Process"], [data-origin-name="Clients"], [data-origin-name="Awards"],
+  .home-services, .origin-4b26Z) [data-origin-name="Heading"],
+.origin-route-studio .home-services__header {
+  text-align: center !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-items: center;
+}
+.origin-route-studio :is([data-origin-name="Team"], [data-origin-name="About"],
+  [data-origin-name="Process"], [data-origin-name="Clients"], [data-origin-name="Awards"],
+  .home-services, .origin-4b26Z) h2 {
+  text-align: center !important;
+  --origin-text-alignment: center !important;
+}
+.origin-route-studio :is([data-origin-name="Process"], [data-origin-name="Clients"],
+  [data-origin-name="Awards"]) > [data-origin-name="Header"] {
+  justify-content: center !important;
+}
+.origin-route-studio :is([data-origin-name="Process"], [data-origin-name="Clients"],
+  [data-origin-name="Awards"]) [data-origin-name="Heading Group"] {
+  align-items: center !important;
+  text-align: center;
+}
+.origin-route-studio :is([data-origin-name="Team"], [data-origin-name="Process"],
+  [data-origin-name="Clients"], [data-origin-name="Awards"]) [data-origin-name="Heading Group"] > .ssr-variant,
+.origin-route-studio :is([data-origin-name="Team"], [data-origin-name="Process"],
+  [data-origin-name="Clients"], [data-origin-name="Awards"]) [data-origin-name="Heading Group"] > [data-origin-name="Column"] {
+  align-self: center !important;
+  text-align: center;
+}
+.origin-route-studio :is([data-origin-name="Team"], [data-origin-name="Process"],
+  [data-origin-name="Clients"], [data-origin-name="Awards"]) [data-origin-name="Heading Group"] [data-origin-name="Heading"],
+.origin-route-studio [data-origin-name="About"] [data-origin-name="Heading"] {
+  width: 100% !important;
+  align-items: center !important;
+  margin-inline: auto !important;
+}
+.origin-route-studio [data-origin-name="About"] > [data-origin-name="Content"] > [data-origin-name="Column"] {
+  align-items: center !important;
+  text-align: center;
+}
+.origin-route-studio .hva-studio-facts {
+  --scan-gold: var(--hva-amber);
+}
+.origin-route-studio .hva-facts-scan__ping { background: var(--hva-amber); }
+.origin-route-studio .hva-facts-scan__trace path { stroke: var(--hva-amber); }
+.origin-route-studio [data-origin-name="Team"] h1,
+.origin-route-studio .origin-4b26Z [data-origin-name="Title"] h2 {
+  text-align: center !important;
+  --origin-text-alignment: center !important;
+}
+.origin-route-studio .origin-4b26Z [data-origin-name="Title"] {
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+.origin-route-studio .hva-studio-facts .hva-studio-facts__detail {
+  color: var(--hva-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 240px;
+}
+@media (max-width: 809px) {
+  .hva-facts-scan__finding:nth-of-type(odd) { top: 35% !important; }
+  .hva-facts-scan__finding:nth-of-type(even) { top: 65% !important; }
+  .hva-facts-scan__stem { display: none; }
+  .origin-route-studio .hva-studio-facts dl > div { padding: 12px 12px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hva-facts-scan__sweep, .hva-facts-scan__ping::before, .hva-facts-scan__ping::after { animation: none; }
+  .hva-facts-scan__ping::before, .hva-facts-scan__ping::after { opacity: .75; }
+}
+
+.hva-facts-scan__trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .85;
+  pointer-events: none;
+}
+.hva-facts-scan__trace path {
+  fill: none;
+  stroke: #b47a0b;
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+.hva-facts-scan__ping::before, .hva-facts-scan__ping::after {
+  animation-delay: var(--ping-delay);
+  animation-duration: 7.2s;
+}
+.hva-facts-scan__sweep { animation-duration: 7.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .hva-facts-scan__sweep, .hva-facts-scan__ping::before, .hva-facts-scan__ping::after { animation: none; }
+}

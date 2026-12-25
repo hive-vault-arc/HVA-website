@@ -1,0 +1,204 @@
+:root { --site-font: "Inter Variable", Inter, Arial, sans-serif; }
+
+/* The closing call is shared by every route. Its layout must be available
+   before any route-specific stylesheet loads. */
+.hva-closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(340px, 34vw, 580px);
+  padding: 72px 24px;
+  border-radius: 32px;
+  background: #fff;
+  color: #172733;
+  text-align: center;
+}
+.hva-closing__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 740px;
+}
+.hva-closing__content h2 {
+  margin: 0;
+  font: 550 clamp(34px, 3.3vw, 54px)/1.1 var(--site-font);
+  letter-spacing: -.05em;
+}
+.hva-closing__content p { margin: 0; max-width: 480px; color: #465967; font-size: 16px; line-height: 1.5; }
+.hva-closing__content .dot-cta-link { display: inline-flex; text-decoration: none; }
+@media (max-width: 600px) {
+  .hva-closing { min-height: 320px; padding: 64px 20px; border-radius: 22px; }
+}
+/* Shared type hierarchy. Exported text also sets a variable-font weight axis,
+   so reset that axis where these shared weights are applied. */
+:root {
+  --weight-display: 550;
+  --weight-heading: 550;
+  --weight-body: 450;
+  --weight-control: 500;
+  --motion-reveal: .8s;
+  --motion-letter: .65s;
+  --motion-control: .4s;
+}
+body { font-weight: var(--weight-body); }
+.origin-text {
+  font-weight: var(--weight-body) !important;
+  font-variation-settings: normal !important;
+}
+h1, h1 .origin-text {
+  font-weight: var(--weight-display) !important;
+  font-variation-settings: normal !important;
+}
+h2, h3, h4, h2 .origin-text, h3 .origin-text, h4 .origin-text {
+  font-weight: var(--weight-heading) !important;
+  font-variation-settings: normal !important;
+}
+p, p .origin-text, .origin-text.origin-styles-preset-body {
+  font-weight: var(--weight-body) !important;
+  font-variation-settings: normal !important;
+}
+.site-navbar__links a, .site-navbar__menu, .home-hero__primary,
+.work-category__trigger, .local-faq > button, button .origin-text,
+  a:has(.origin-MXsQD) .origin-text {
+  font-weight: var(--weight-control) !important;
+}
+.origin-text strong, .origin-text b, strong .origin-text, b .origin-text {
+  font-weight: 600 !important;
+}
+html, body { margin: 0; min-height: 100%; background: #fff; font-family: var(--site-font); }
+/* Native controls do not inherit the page typeface by default. */
+button, input, select, textarea, [role="button"],
+button .origin-text, [role="button"] .origin-text {
+  font-family: var(--site-font) !important;
+}
+/* Hide category badges over project imagery. Keep their text available to
+   the Work page's category and search filters. */
+[data-origin-name="Projects Item"] [data-origin-name="Services List"] {
+  display: none !important;
+}
+/* Category labels elsewhere retain their own contrast. */
+[data-service-pill="true"] {
+  background: rgb(31 31 31 / 25%) !important;
+  color: #f5f5f5 !important;
+}
+/* Keep project names readable over the card artwork in the light theme. */
+[data-origin-name="Project Card"] .origin-1jf4fqs .origin-text {
+  --origin-text-color: #fff !important;
+  color: #fff !important;
+}
+/* Anchor the project caption to the bottom of its image at every size. */
+[data-origin-name="Project Card"] .origin-1hjwa6o {
+  position: relative !important;
+}
+[data-origin-name="Project Card"] .origin-17lfd6p {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: stretch !important;
+  padding: clamp(16px, 2vw, 24px) !important;
+  pointer-events: none;
+}
+/* Keep the page canvas continuous with the white hero. */
+[id="main"] > .origin-0lGgz.origin-sm7jle {
+  background: #fff !important;
+}
+/* Shared route palette. Exported sections use these tokens for both surfaces
+   and text, including inline styles on cards and controls. */
+:root [id="main"][class*="origin-route-"] {
+  --token-fd25108c-9c29-419d-b9d9-7bbce0ce8c1a: #fff !important;
+  --token-2f033d0e-44d3-4c02-946d-4202b4bbd080: #f5f5f5 !important;
+  --token-c97d807a-bdbe-4208-b21b-fe19958845cd: #141414 !important;
+  --token-647b0ce2-e367-4504-8c22-b8498bb9bca9: #e8e8e8 !important;
+  --token-f9ffecb0-c698-47ab-a5ae-27e74c6045c7: #555 !important;
+  --token-f6842ee5-1dd4-4756-9c76-e972f6e27709: #555 !important;
+}
+/* Route exports can redeclare tokens inside sections. Apply the light palette
+   at the section boundary so nested cards and text inherit it as well. */
+:root [id="main"] main section {
+  --token-fd25108c-9c29-419d-b9d9-7bbce0ce8c1a: #fff !important;
+  --token-2f033d0e-44d3-4c02-946d-4202b4bbd080: #f5f5f5 !important;
+  --token-c97d807a-bdbe-4208-b21b-fe19958845cd: #141414 !important;
+  --token-647b0ce2-e367-4504-8c22-b8498bb9bca9: #e8e8e8 !important;
+  --token-3d6b4191-bdd2-402a-90c5-55036554d36d: #e5e5e5 !important;
+  --token-f9ffecb0-c698-47ab-a5ae-27e74c6045c7: #555 !important;
+  --token-f6842ee5-1dd4-4756-9c76-e972f6e27709: #555 !important;
+}
+:root [id="main"] main section .origin-text {
+  --origin-text-color: #141414;
+}
+:root [id="main"] main section [data-origin-name="Lead"] .origin-text,
+:root [id="main"] main section [data-origin-name="Lead"].origin-text {
+  --origin-text-color: #555 !important;
+}
+/* Keep filled CTAs dark with light labels and icons. */
+:root [id="main"] .origin-MXsQD.origin-m05kc3 {
+  --token-fd25108c-9c29-419d-b9d9-7bbce0ce8c1a: #141414 !important;
+  --token-c97d807a-bdbe-4208-b21b-fe19958845cd: #fff !important;
+}
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-text {
+  --origin-text-color: #fff !important;
+}
+/* Filled CTA colors must be local to the control, including its inline label
+   variables. The surrounding sections use the opposite light palette. */
+:root [id="main"] .origin-MXsQD.origin-m05kc3 {
+  background-color: #141414 !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-79e60e,
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-79e60e .origin-text {
+  --origin-text-color: #fff !important;
+  color: #fff !important;
+}
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-sivsr6,
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-xx6wmx {
+  background-color: #fff !important;
+  color: #141414 !important;
+}
+:root [id="main"] .origin-MXsQD.origin-m05kc3 .origin-xx6wmx svg {
+  --1m973uw: #141414 !important;
+  color: #141414 !important;
+}
+:root [id="main"] a:is(:hover, :focus-visible) .origin-MXsQD.origin-m05kc3 .origin-79e60e,
+:root [id="main"] a:is(:hover, :focus-visible) .origin-MXsQD.origin-m05kc3 .origin-79e60e .origin-text {
+  --origin-text-color: #141414 !important;
+  color: #141414 !important;
+}
+/* The same filled CTA interaction on links and button controls. */
+:root [id="main"] :is(a, button):is(:hover, :focus-visible) .origin-MXsQD.origin-m05kc3,
+:root [id="main"] :is(a, button).origin-MXsQD.origin-m05kc3 {
+  border: 0 !important; box-shadow: none !important;
+}
+:root [id="main"] :is(a, button):is(:hover, :focus-visible) .origin-MXsQD.origin-m05kc3,
+:root [id="main"] :is(a, button).origin-MXsQD.origin-m05kc3:is(:hover, :focus-visible) {
+  padding-right: 52px;
+}
+:root [id="main"] :is(a, button):is(:hover, :focus-visible) .origin-MXsQD .origin-sivsr6,
+:root [id="main"] :is(a, button).origin-MXsQD:is(:hover, :focus-visible) .origin-sivsr6 {
+  left: -4px; transform: scale(1) !important;
+}
+:root [id="main"] :is(a, button):is(:hover, :focus-visible) .origin-MXsQD .origin-z78332,
+:root [id="main"] :is(a, button).origin-MXsQD:is(:hover, :focus-visible) .origin-z78332 { width: 0; }
+:root [id="main"] :is(a, button):is(:hover, :focus-visible) .origin-MXsQD .origin-xx6wmx,
+:root [id="main"] :is(a, button).origin-MXsQD:is(:hover, :focus-visible) .origin-xx6wmx { transform: scale(1) !important; }
+:root [id="main"] button:is(:hover, :focus-visible).origin-MXsQD .origin-79e60e .origin-text,
+:root [id="main"] button:is(:hover, :focus-visible) .origin-MXsQD .origin-79e60e .origin-text {
+  --origin-text-color: #141414 !important; color: #141414 !important;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-hero__primary:hover { transform: translateY(-2px); }
+  [data-origin-name="Services Item"] button:hover { filter: brightness(.93); }
+  [data-origin-name="Services Item"] button { transition: filter .25s ease; }
+}

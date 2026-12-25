@@ -1,0 +1,38 @@
+
+/* Keep the client artwork on white, with space for the story text. */
+.home-client-stories .home-client-stories__slide {
+  background: #fff;
+  color: #172331;
+}
+.home-client-stories__fibers {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.12) 32%, #000 73%);
+}
+.home-client-stories__fibers-renderer,
+.home-client-stories__fibers-renderer canvas {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+}
+.home-client-stories .trl-content { --trl-text: #172331; }
+.home-client-stories .home-client-stories__client,
+.home-client-stories .trl-quote, .home-client-stories .trl-name { color: #172331; }
+.home-client-stories .trl-role { color: #354655; }
+.home-client-stories .trl-index {
+  --trl-text: #172331; --trl-base: #354655; --trl-muted: #354655;
+  --trl-rule: rgba(23,35,49,.25); color: #172331;
+  background: transparent; border-radius: 12px;
+  padding: 12px; box-sizing: content-box;
+  right: 28px; bottom: 28px;
+}
+.home-client-stories .local-testimonial-rail .trl-ix { color: #354655; }
+.home-client-stories .local-testimonial-rail .trl-ix:hover,
+.home-client-stories .local-testimonial-rail .trl-ix.trl-on { color: #172331; }
+.home-client-stories .trl-ix:focus-visible { outline-color: #172331; }
+@container trl (max-width: 960px) {
+  .home-client-stories__fibers {
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.15), #000 42%, rgba(0,0,0,.2) 75%);
+  }
+  .home-client-stories .trl-index {
+    inset: auto; width: auto; margin: 0 20px 20px;
+    padding: 16px; box-sizing: border-box;
+  }
+}

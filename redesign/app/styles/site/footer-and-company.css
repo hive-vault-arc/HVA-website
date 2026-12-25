@@ -1,0 +1,159 @@
+
+/* H.V.A footer, following the archived two-column layout on a white surface. */
+.hva-footer {
+  background: #fff;
+  color: #141b24;
+  padding: 4px;
+  font-family: var(--site-font);
+}
+.hva-footer, .hva-footer * { box-sizing: border-box; }
+.hva-footer__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #efefee;
+}
+.hva-footer__contact, .hva-footer__right {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 30px;
+}
+.hva-footer__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 504px;
+  background: #f5f5f4;
+}
+.hva-footer__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 30px;
+  padding: 6px 10px;
+  background: #eaeae8;
+  color: #50545a;
+  font-size: 12px;
+}
+.hva-footer__availability span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #657956;
+}
+.hva-footer__details { margin-top: 34px; display: grid; gap: 5px; }
+.hva-footer a { color: inherit; text-decoration: none; }
+.hva-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hva-footer__phone, .hva-footer__location, .hva-footer__menu-label,
+.hva-footer__legal, .hva-footer__credit { color: #555c64; font-size: 14px; }
+.hva-footer__email {
+  font-size: clamp(22px, 3vw, 48px);
+  letter-spacing: -.055em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.hva-footer__location { margin-top: auto; display: flex; flex-wrap: wrap; gap: 9px; padding-top: 24px; }
+.hva-footer__socials {
+  border-top: 1px solid #dcdedc;
+  margin-top: 40px;
+  padding-top: 40px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hva-footer__socials a { display: grid; place-items: center; width: 20px; height: 20px; color: #626a70; }
+.hva-footer__socials svg { width: 18px; height: 18px; }
+.hva-footer__right {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.hva-footer__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: 8px 24px;
+  margin: 24px 0;
+}
+.hva-footer__nav a { font-size: clamp(24px, 1.8vw, 34px); line-height: 1.15; letter-spacing: -.045em; width: fit-content; }
+.hva-footer__newsletter { border-top: 1px solid #dcdedc; padding: 24px 0; font-size: 15px; }
+.hva-footer__newsletter p { margin: 4px 0 24px; color: #555c64; }
+.hva-footer__form { max-width: 460px; }
+.hva-footer__field { display: flex; align-items: center; border-radius: 32px; background: #eeefed; padding: 5px; }
+.hva-footer__field input {
+  min-width: 0; flex: 1; background: transparent; border: 0; padding: 10px 12px;
+  color: #141b24; font: inherit;
+}
+.hva-footer__field button {
+  display: grid; place-items: center; width: 40px; height: 40px; border: 0;
+  border-radius: 50%; background: #202832; color: white; cursor: pointer;
+}
+.hva-footer__field button svg { width: 19px; height: 19px; }
+.hva-footer__status { display: block; font-size: 13px; color: #434a52; }
+.hva-footer__status:not(:empty) { margin-top: 8px; }
+.hva-footer__legal { border-top: 1px solid #dcdedc; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.hva-footer__credit { margin-top: 18px; }
+.hva-footer :is(a, button, input):focus-visible { outline: 2px solid #765000; outline-offset: 3px; }
+.hva-footer__mark {
+  display: grid;
+  place-items: center;
+  height: clamp(150px, 23vw, 430px);
+  padding: 1% 1.5%;
+  overflow: hidden;
+  background: white;
+}
+@media (max-width: 809px) {
+  .hva-footer__columns { grid-template-columns: 1fr; }
+  .hva-footer__contact { min-height: 310px; }
+  .hva-footer__right { border-radius: 26px; }
+  .hva-footer__mark { height: clamp(110px, 25vw, 200px); }
+}
+
+/* The archived page shell is a centered flex column. Keep the footer full width
+   and after the closing call in both visual and document order. */
+[id="main"] > .origin-0lGgz > .hva-footer {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  order: 99999;
+  box-sizing: border-box;
+}
+
+
+/* Outline lettering with a moving highlight, like the archived footer. */
+.hva-footer__mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hva-footer__outline {
+  font-family: var(--site-font);
+  font-size: 180px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.hva-footer__registered { font-size: 62px; }
+.hva-footer__edge, .hva-footer__shine {
+  fill: none;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.hva-footer__edge { stroke: #8491a0; stroke-width: 3px; }
+.hva-footer__shine { stroke: url(#hva-footer-ink); stroke-width: 1.7px; }
+#hva-footer-ink { animation: hva-footer-shine 5s linear infinite; }
+@keyframes hva-footer-shine {
+  from { transform: translateX(0); }
+  to { transform: translateX(1700px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hva-footer-ink { animation: none; }
+  .hva-footer__shine { stroke: #e8b900; }
+}
+
+
+/* Keep the original company section layout on a white surface. */
+.origin-route-home .origin-p25v8m { background: #fff; }
+.origin-route-home .origin-p25v8m { padding-bottom: 12px; }
+.origin-route-home .origin-p25v8m .company-heading-primary { color: var(--hva-ink, #101e2b); }
+.origin-route-home .origin-p25v8m .company-heading-secondary { color: #536577; }
